@@ -44,7 +44,11 @@ local function highlights()
   hl("SignColumn", { bg = "NONE" })
 end
 vim.api.nvim_create_autocmd("ColorScheme", { callback = highlights })
-vim.cmd.colorscheme("quiet")
+vim.cmd.colorscheme("default")
+
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args) pcall(vim.treesitter.start, args.buf) end,
+})
 
 local modes = {
   n = "NORMAL", i = "INSERT", R = "REPLACE", v = "VISUAL",
@@ -116,6 +120,13 @@ require("lazy").setup({
       use_icons = false,
       icons = { folder_closed = "+", folder_open = "-" },
       signs = { fold_closed = ">", fold_open = "v", done = "x" },
+      hooks = {
+        diff_buf_win_enter = function(_, winid)
+          vim.wo[winid].wrap = false
+          vim.wo[winid].scrollbind = true
+          vim.wo[winid].cursorbind = true
+        end,
+      },
     },
   },
   {
@@ -148,7 +159,7 @@ require("lazy").setup({
   },
 }, {
   lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
-  install = { colorscheme = { "quiet" } },
+  install = { colorscheme = { "default" } },
   rocks = { enabled = false },
   ui = { icons = { cmd = "", config = "", event = "", ft = "", init = "", keys = "", plugin = "", runtime = "", require = "", source = "", start = "", task = "", lazy = "" } },
 })
