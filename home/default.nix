@@ -74,6 +74,7 @@ in
     "autostart/kime-osd.desktop" = autostart "kime OSD" "${kimeOsd}";
     "kime/config.yaml".source = ./config/kime/config.yaml;
     "vim/vimrc".source = ./config/vim/vimrc;
+    "tmux/tmux.conf".source = ./config/tmux/tmux.conf;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };
 
