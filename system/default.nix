@@ -23,6 +23,7 @@ let
     "zsh"
     "git"
     "ripgrep"
+    "micro"
     "bc"
     "fastfetch"
     "yt-dlp"
@@ -305,6 +306,12 @@ let
     fi
   '';
 
+  microFilemanager = asUser ''
+    if [ ! -d "$HOME/.config/micro/plug/filemanager" ]; then
+      micro -plugin install filemanager
+    fi
+  '';
+
   flatpak = asUser ''
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     flatpak remote-add --user --if-not-exists notion-origin https://app.linux-packages.notion.com/notion.flatpakrepo
@@ -342,5 +349,6 @@ pkgs.writeShellScript "system-apply" ''
   ${agy}
   ${typst}
   ${zinit}
+  ${microFilemanager}
   ${flatpak}
 ''

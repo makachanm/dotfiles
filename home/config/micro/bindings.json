@@ -1,0 +1,3 @@
+{
+    "Ctrl-b": "lua:filemanager.toggle_tree"
+}

@@ -141,7 +141,12 @@ in
     done
   '';
 
-  home.activation.flatpak = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.micro = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/mkdir -p "$HOME/.config/micro"
+    run /usr/bin/cp -r --no-preserve=mode ${./config/micro}/. "$HOME/.config/micro/"
+  '';
+
+  home.activation.flatpak =lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run /usr/bin/mkdir -p "$HOME/.local/share/flatpak/overrides"
     run /usr/bin/cp -r --no-preserve=mode ${./config/flatpak}/. "$HOME/.local/share/flatpak/overrides/"
   '';
