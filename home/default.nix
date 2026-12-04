@@ -85,7 +85,7 @@ in
     "kime/config.yaml".source = ./config/kime/config.yaml;
     "vim/vimrc".source = ./config/vim/vimrc;
     "tmux/tmux.conf".source = ./config/tmux/tmux.conf;
-    "nvim/init.lua".source = ./config/nvim/init.lua;
+    "nvim".source = ./config/nvim;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };
 
