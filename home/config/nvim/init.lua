@@ -1,3 +1,5 @@
+vim.g.mapleader = " "
+
 local o = vim.opt
 
 o.fileencodings = { "ucs-bom", "utf-8", "cp949", "latin1" }
@@ -65,6 +67,70 @@ function _G.status_mode()
   return modes[m] or m
 end
 o.statusline = " %{v:lua.status_mode()} | %{expand('%:~:.')}%( %m%r%)%=%l:%c %p%% "
+
+local function abbrev(lhs, rhs)
+  vim.cmd(("cnoreabbrev <expr> %s getcmdtype() ==# ':' && getcmdline() ==# '%s' ? '%s' : '%s'"):format(lhs, lhs, rhs, lhs))
+end
+abbrev("ff", "Telescope find_files")
+abbrev("fg", "Telescope live_grep")
+abbrev("df", "DiffviewOpen")
+abbrev("dh", "DiffviewFileHistory")
+abbrev("dq", "DiffviewClose")
+
+local guide = {
+  " :w   save",
+  " :q   quit",
+  " :qa  quit all",
+  " :df  open diff",
+  " :dh  commit history",
+  " :dq  close diff",
+  " :ff  find files",
+  " :fg  search text",
+  " dd   delete line",
+  " yy   copy line",
+  " p    paste",
+  " u    undo",
+}
+local guide_ns = vim.api.nvim_create_namespace("guide")
+local guide_win
+local function show_guide()
+  if guide_win and vim.api.nvim_win_is_valid(guide_win) then
+    return
+  end
+  local width = 0
+  for _, line in ipairs(guide) do
+    width = math.max(width, vim.fn.strdisplaywidth(line) + 1)
+  end
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, guide)
+  guide_win = vim.api.nvim_open_win(buf, false, {
+    relative = "editor",
+    row = 1,
+    col = vim.o.columns - width - 3,
+    width = width,
+    height = #guide,
+    style = "minimal",
+    border = "rounded",
+    focusable = false,
+  })
+  vim.on_key(function(_, typed)
+    if typed ~= "\27" then
+      return
+    end
+    vim.on_key(nil, guide_ns)
+    vim.schedule(function()
+      if vim.api.nvim_win_is_valid(guide_win) then
+        vim.api.nvim_win_close(guide_win, true)
+      end
+    end)
+    return ""
+  end, guide_ns)
+end
+vim.api.nvim_create_user_command("Guide", show_guide, {})
+abbrev("guide", "Guide")
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function() vim.schedule(show_guide) end,
+})
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
