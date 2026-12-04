@@ -75,6 +75,7 @@ in
     "kime/config.yaml".source = ./config/kime/config.yaml;
     "vim/vimrc".source = ./config/vim/vimrc;
     "tmux/tmux.conf".source = ./config/tmux/tmux.conf;
+    "nvim/init.lua".source = ./config/nvim/init.lua;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };
 
@@ -140,11 +141,6 @@ in
         fi
       done
     done
-  '';
-
-  home.activation.micro = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run /usr/bin/mkdir -p "$HOME/.config/micro"
-    run /usr/bin/cp -r --no-preserve=mode ${./config/micro}/. "$HOME/.config/micro/"
   '';
 
   home.activation.flatpak =lib.hm.dag.entryAfter [ "writeBoundary" ] ''
