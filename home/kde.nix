@@ -83,7 +83,7 @@ in
               "preferred://browser"
               "applications:thorium-browser.desktop"
               "preferred://filemanager"
-              "applications:org.speedcrunch.SpeedCrunch.desktop"
+              "applications:org.kde.konsole.desktop"
               "applications:com.microsoft.VSCode.desktop"
               "applications:com.slack.Slack.desktop"
               "applications:com.notion.app.desktop.notion.desktop"
