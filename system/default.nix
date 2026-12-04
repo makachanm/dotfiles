@@ -102,7 +102,7 @@ let
     "ark"
     "gwenview"
     "okular"
-    "kate"
+    "kwrite"
     "kde-partitionmanager"
     "plasma-discover"
     "plasma-discover-flatpak"

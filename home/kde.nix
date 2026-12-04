@@ -307,7 +307,7 @@ in
         Theme = "None";
       };
       dolphinrc.MainWindow.MenuBar = "Disabled";
-      katerc."KTextEditor View" = {
+      kwriterc."KTextEditor View" = {
         "Auto Color Theme Selection" = false;
         Theme = "Mono";
       };

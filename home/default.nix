@@ -119,7 +119,7 @@ in
       Categories=Network;
       MimeType=x-scheme-handler/discord;
     '';
-    "kf.syntaxhighlighting/themes/Mono.theme".source = ./config/kate/Mono.theme;
+    "kf.syntaxhighlighting/themes/Mono.theme".source = ./config/kwrite/Mono.theme;
     "fonts/NordwandMono".source = ./assets/fonts/NordwandMono;
   };
 
