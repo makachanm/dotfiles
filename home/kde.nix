@@ -85,7 +85,6 @@ in
               "preferred://filemanager"
               "applications:org.speedcrunch.SpeedCrunch.desktop"
               "applications:com.microsoft.VSCode.desktop"
-              "applications:herdr-app.desktop"
               "applications:com.slack.Slack.desktop"
               "applications:com.notion.app.desktop.notion.desktop"
               "applications:dev.vencord.Vesktop.desktop"

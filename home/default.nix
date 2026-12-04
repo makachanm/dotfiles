@@ -141,11 +141,6 @@ in
     done
   '';
 
-  home.activation.herdr = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run /usr/bin/mkdir -p "$HOME/.config/herdr-app"
-    run /usr/bin/cp -r --no-preserve=mode ${./config/herdr}/. "$HOME/.config/herdr-app/"
-  '';
-
   home.activation.flatpak = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run /usr/bin/mkdir -p "$HOME/.local/share/flatpak/overrides"
     run /usr/bin/cp -r --no-preserve=mode ${./config/flatpak}/. "$HOME/.local/share/flatpak/overrides/"

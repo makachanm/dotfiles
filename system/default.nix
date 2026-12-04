@@ -270,8 +270,8 @@ let
   '';
 
   herdr = asUser ''
-    if [ ! -x "$HOME/.local/bin/herdr-app" ]; then
-      curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+    if [ ! -x "$HOME/.local/bin/herdr" ]; then
+      curl -fsSL https://herdr.dev/install.sh | sh
     fi
   '';
 
