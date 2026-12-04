@@ -60,37 +60,6 @@ function _G.status_mode()
 end
 o.statusline = " %{v:lua.status_mode()} | %{expand('%:~:.')}%( %m%r%)%=%l:%c %p%% "
 
-vim.keymap.set("x", "<LeftRelease>", '"+ygv', { silent = true })
-
-local function save_as()
-  local dir = vim.fn.getcwd() .. "/"
-  local name
-  if vim.fn.executable("zenity") == 1 and vim.env.WAYLAND_DISPLAY then
-    name = vim.trim(vim.fn.system("zenity --file-selection --save --title='Save As' --filename=" .. vim.fn.shellescape(dir) .. " 2>/dev/null"))
-    vim.cmd("redraw!")
-  else
-    name = vim.fn.input("Save as: ", dir, "file")
-  end
-  if name == "" or vim.fn.isdirectory(name) == 1 then
-    return
-  end
-  vim.fn.mkdir(vim.fn.fnamemodify(name, ":h"), "p")
-  vim.cmd("saveas! " .. vim.fn.fnameescape(name))
-end
-
-local function save()
-  if vim.fn.bufname("%") == "" then
-    save_as()
-  else
-    vim.cmd("update")
-  end
-end
-
-vim.api.nvim_create_user_command("SaveAs", save_as, {})
-vim.keymap.set("n", "<C-s>", save, { silent = true })
-vim.keymap.set("i", "<C-s>", function() vim.cmd("stopinsert") save() end, { silent = true })
-vim.cmd([[cnoreabbrev <expr> w getcmdtype() ==# ':' && getcmdline() ==# 'w' && empty(bufname('%')) ? 'SaveAs' : 'w']])
-
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", "https://github.com/folke/lazy.nvim.git", lazypath })
