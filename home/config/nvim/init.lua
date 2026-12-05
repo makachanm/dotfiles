@@ -76,6 +76,8 @@ abbrev("fg", "Telescope live_grep")
 abbrev("df", "DiffviewOpen")
 abbrev("dh", "DiffviewFileHistory")
 abbrev("dq", "DiffviewClose")
+abbrev("tt", "TermFloat")
+abbrev("tb", "TermBottom")
 
 local guide = {
   " :w   save",
@@ -86,6 +88,8 @@ local guide = {
   " :dq  close diff",
   " :ff  find files",
   " :fg  search text",
+  " :tt  float terminal",
+  " :tb  bottom terminal",
   " dd   delete line",
   " yy   copy line",
   " p    paste",
