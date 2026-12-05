@@ -1,7 +1,7 @@
 return {
   "folke/noice.nvim",
   event = "VeryLazy",
-  dependencies = { "MunifTanjim/nui.nvim" },
+  dependencies = { "MunifTanjim/nui.nvim", "rcarriga/nvim-notify" },
   opts = {
     cmdline = {
       format = {
@@ -13,8 +13,8 @@ return {
         help = { icon = "help" },
       },
     },
-    notify = { view = "mini" },
-    messages = { view = "mini", view_error = "mini", view_warn = "mini" },
+    notify = { view = "notify" },
+    messages = { view = "notify", view_error = "notify", view_warn = "notify" },
     lsp = {
       override = {
         ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
