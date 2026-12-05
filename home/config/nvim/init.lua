@@ -78,8 +78,20 @@ abbrev("dh", "DiffviewFileHistory")
 abbrev("dq", "DiffviewClose")
 abbrev("tt", "TermFloat")
 abbrev("tb", "TermBottom")
+vim.api.nvim_create_user_command("Ed", function(opts)
+  local dir = opts.args ~= "" and vim.fn.fnamemodify(vim.fn.expand(opts.args), ":p") or vim.fn.getcwd()
+  if vim.fn.isdirectory(dir) == 0 then
+    vim.notify("Not a directory: " .. dir, vim.log.levels.ERROR)
+    return
+  end
+  vim.cmd.cd(vim.fn.fnameescape(dir))
+  vim.cmd("Neotree focus dir=" .. vim.fn.fnameescape(dir))
+end, { nargs = "?", complete = "dir" })
+abbrev("ed", "Ed")
 
 local guide = {
+  " :e   open file",
+  " :ed  open dir",
   " :w   save",
   " :q   quit",
   " :qa  quit all",
