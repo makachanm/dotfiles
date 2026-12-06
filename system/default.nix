@@ -59,6 +59,9 @@ let
     "perf"
     "golang"
     "cargo"
+    "rust-analyzer"
+    "gopls"
+    "nodejs-bash-language-server"
     "uv"
     "nodejs22"
     "nodejs22-npm"
@@ -305,6 +308,58 @@ let
     fi
   '';
 
+  tinymist = asUser ''
+    if [ ! -x "$HOME/.cargo/bin/tinymist" ]; then
+      curl -fsSL https://github.com/Myriad-Dreamin/tinymist/releases/latest/download/tinymist-installer.sh | TINYMIST_NO_MODIFY_PATH=1 sh
+    fi
+  '';
+
+  nil = asUser ''
+    if [ ! -x "$HOME/.cargo/bin/nil" ]; then
+      cargo install -q --locked --git https://github.com/oxalica/nil nil
+    fi
+  '';
+
+  luaLs = asUser ''
+    if [ ! -x "$HOME/.local/share/lua-language-server/bin/lua-language-server" ]; then
+      mkdir -p "$HOME/.local/share/lua-language-server" "$HOME/.local/bin"
+      curl -fsSL https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-x64.tar.gz | tar xz -C "$HOME/.local/share/lua-language-server"
+      ln -sf "$HOME/.local/share/lua-language-server/bin/lua-language-server" "$HOME/.local/bin/lua-language-server"
+    fi
+  '';
+
+  basedpyright = asUser ''
+    if [ ! -x "$HOME/.local/bin/basedpyright-langserver" ]; then
+      uv tool install -q basedpyright
+    fi
+  '';
+
+  typescriptLs = asUser ''
+    if [ ! -x "$HOME/.local/bin/typescript-language-server" ]; then
+      npm install -g -s --prefix "$HOME/.local" typescript typescript-language-server
+    fi
+  '';
+
+  vscodeLs = asUser ''
+    if [ ! -x "$HOME/.local/bin/vscode-json-language-server" ]; then
+      npm install -g -s --prefix "$HOME/.local" vscode-langservers-extracted
+    fi
+  '';
+
+  yamlLs = asUser ''
+    if [ ! -x "$HOME/.local/bin/yaml-language-server" ]; then
+      npm install -g -s --prefix "$HOME/.local" yaml-language-server
+    fi
+  '';
+
+  taplo = asUser ''
+    if [ ! -x "$HOME/.local/bin/taplo" ]; then
+      mkdir -p "$HOME/.local/bin"
+      curl -fsSL https://github.com/tamasfe/taplo/releases/latest/download/taplo-linux-x86_64.gz | gunzip > "$HOME/.local/bin/taplo"
+      chmod +x "$HOME/.local/bin/taplo"
+    fi
+  '';
+
   flatpak = asUser ''
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     flatpak remote-add --user --if-not-exists notion-origin https://app.linux-packages.notion.com/notion.flatpakrepo
@@ -342,5 +397,13 @@ pkgs.writeShellScript "system-apply" ''
   ${agy}
   ${typst}
   ${zinit}
+  ${tinymist}
+  ${nil}
+  ${luaLs}
+  ${basedpyright}
+  ${typescriptLs}
+  ${vscodeLs}
+  ${yamlLs}
+  ${taplo}
   ${flatpak}
 ''

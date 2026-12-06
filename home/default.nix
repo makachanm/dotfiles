@@ -35,20 +35,6 @@ in
   programs.home-manager.enable = true;
   programs.man.enable = false;
 
-  home.packages = [
-    pkgs.tinymist
-    pkgs.nixd
-    pkgs.lua-language-server
-    pkgs.basedpyright
-    pkgs.gopls
-    pkgs.rust-analyzer
-    pkgs.bash-language-server
-    pkgs.typescript-language-server
-    pkgs.vscode-langservers-extracted
-    pkgs.yaml-language-server
-    pkgs.taplo
-  ];
-
   xdg.mime.enable = false;
 
   xdg.userDirs = {

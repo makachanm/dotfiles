@@ -11,7 +11,7 @@ return {
       },
     })
     vim.lsp.enable({
-      "clangd", "tinymist", "nixd", "lua_ls", "basedpyright", "gopls",
+      "clangd", "tinymist", "nil_ls", "lua_ls", "basedpyright", "gopls",
       "rust_analyzer", "bashls", "ts_ls", "jsonls", "html", "cssls",
       "yamlls", "taplo",
     })
