@@ -309,7 +309,7 @@ let
   '';
 
   tinymist = asUser ''
-    if [ ! -x "$HOME/.cargo/bin/tinymist" ]; then
+    if [ ! -x "$HOME/.local/bin/tinymist" ]; then
       curl -fsSL https://github.com/Myriad-Dreamin/tinymist/releases/latest/download/tinymist-installer.sh | TINYMIST_NO_MODIFY_PATH=1 sh
     fi
   '';
@@ -334,9 +334,9 @@ let
     fi
   '';
 
-  typescriptLs = asUser ''
-    if [ ! -x "$HOME/.local/bin/typescript-language-server" ]; then
-      npm install -g -s --prefix "$HOME/.local" typescript typescript-language-server
+  typescript = asUser ''
+    if [ ! -x "$HOME/.local/bin/tsc" ]; then
+      npm install -g -s --prefix "$HOME/.local" typescript
     fi
   '';
 
@@ -401,7 +401,7 @@ pkgs.writeShellScript "system-apply" ''
   ${nil}
   ${luaLs}
   ${basedpyright}
-  ${typescriptLs}
+  ${typescript}
   ${vscodeLs}
   ${yamlLs}
   ${taplo}

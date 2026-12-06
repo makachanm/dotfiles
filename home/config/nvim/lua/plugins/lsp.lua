@@ -12,7 +12,7 @@ return {
     })
     vim.lsp.enable({
       "clangd", "tinymist", "nil_ls", "lua_ls", "basedpyright", "gopls",
-      "rust_analyzer", "bashls", "ts_ls", "jsonls", "html", "cssls",
+      "rust_analyzer", "bashls", "tsc", "jsonls", "html", "cssls",
       "yamlls", "taplo",
     })
     vim.diagnostic.config({ virtual_text = true })
