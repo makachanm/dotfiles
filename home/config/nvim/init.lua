@@ -14,7 +14,7 @@ o.autoindent = true
 o.number = true
 o.cursorline = true
 o.cursorlineopt = "number"
-o.laststatus = 2
+o.laststatus = 3
 o.showmode = false
 o.wrap = true
 o.linebreak = true
@@ -57,16 +57,6 @@ vim.cmd.colorscheme("default")
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args) pcall(vim.treesitter.start, args.buf) end,
 })
-
-local modes = {
-  n = "NORMAL", i = "INSERT", R = "REPLACE", v = "VISUAL",
-  V = "V-LINE", ["\22"] = "V-BLOCK", c = "COMMAND", t = "TERMINAL",
-}
-function _G.status_mode()
-  local m = vim.api.nvim_get_mode().mode
-  return modes[m] or m
-end
-o.statusline = " %{v:lua.status_mode()} | %{expand('%:~:.')}%( %m%r%)%=%l:%c %p%% "
 
 local function abbrev(lhs, rhs)
   vim.cmd(("cnoreabbrev <expr> %s getcmdtype() ==# ':' && getcmdline() ==# '%s' ? '%s' : '%s'"):format(lhs, lhs, rhs, lhs))

@@ -13,4 +13,12 @@ return {
       end,
     },
   },
+  config = function(_, opts)
+    require("diffview").setup(opts)
+    vim.uv.new_timer():start(10000, 10000, vim.schedule_wrap(function()
+      if require("diffview.lib").get_current_view() then
+        vim.cmd("DiffviewRefresh")
+      end
+    end))
+  end,
 }
