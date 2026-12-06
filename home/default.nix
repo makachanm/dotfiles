@@ -85,6 +85,8 @@ in
     "kime/config.yaml".source = ./config/kime/config.yaml;
     "vim/vimrc".source = ./config/vim/vimrc;
     "tmux/tmux.conf".source = ./config/tmux/tmux.conf;
+    "tmux/plugins/tmux-resurrect".source = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect";
+    "tmux/plugins/tmux-continuum".source = "${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum";
     "nvim".source = ./config/nvim;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };
