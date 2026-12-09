@@ -2,8 +2,6 @@
 let
   hiddenApps = [
     "im-chooser"
-    "mupdf"
-    "mupdf-gl"
     "org.kde.kmenuedit"
     "thorium-shell"
     "org.kde.plasma.emojier"
@@ -68,7 +66,6 @@ in
     "autostart/tailscale-systray.desktop" = autostart "Tailscale" "tailscale systray";
     "autostart/kime-osd.desktop" = autostart "kime OSD" "${kimeOsd}";
     "kime/config.yaml".source = ./config/kime/config.yaml;
-    "vim/vimrc".source = ./config/vim/vimrc;
     "tmux/tmux.conf".source = ./config/tmux/tmux.conf;
     "tmux/plugins/tmux-resurrect".source = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect";
     "tmux/plugins/tmux-continuum".source = "${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum";
@@ -78,24 +75,6 @@ in
   };
 
   xdg.dataFile = {
-    "applications/com.microsoft.VSCode.desktop".text = ''
-      [Desktop Entry]
-      Name=Visual Studio Code
-      GenericName=Text Editor
-      Exec=/usr/share/code/code ${imeFlags} %F
-      Icon=vscode
-      Type=Application
-      StartupNotify=false
-      StartupWMClass=com.microsoft.VSCode
-      Categories=TextEditor;Development;IDE;
-      MimeType=application/x-code-workspace;
-      Actions=new-empty-window;
-
-      [Desktop Action new-empty-window]
-      Name=New Empty Window
-      Exec=/usr/share/code/code ${imeFlags} --new-window %F
-      Icon=vscode
-    '';
     "applications/com.slack.Slack.desktop".text = ''
       [Desktop Entry]
       Name=Slack
@@ -117,7 +96,6 @@ in
       Categories=Network;
       MimeType=x-scheme-handler/discord;
     '';
-    "kf.syntaxhighlighting/themes/Mono.theme".source = ./config/kwrite/Mono.theme;
     "fonts/NordwandMono".source = ./assets/fonts/NordwandMono;
   };
 
@@ -129,6 +107,9 @@ in
 
   home.packages = [
     pkgs.lazygit
+    (pkgs.writeShellScriptBin "vim" ''exec /usr/bin/nvim "$@"'')
+    (pkgs.writeShellScriptBin "vi" ''exec /usr/bin/nvim "$@"'')
+    (pkgs.writeShellScriptBin "vimdiff" ''exec /usr/bin/nvim -d "$@"'')
   ];
 
   home.activation.hideApps = lib.hm.dag.entryAfter [ "linkGeneration" ] ''

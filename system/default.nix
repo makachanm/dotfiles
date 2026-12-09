@@ -18,13 +18,12 @@ let
     "kinfocenter"
     "gns3-server"
     "gns3-gui"
-    "mupdf"
     "kime"
     "zsh"
     "git"
     "ripgrep"
     "neovim"
-    "bc"
+    "speedcrunch"
     "fastfetch"
     "yt-dlp"
     "unrar"
@@ -65,8 +64,6 @@ let
     "uv"
     "nodejs22"
     "nodejs22-npm"
-    "code"
-    "vim-enhanced"
     "wl-clipboard"
     "moby-engine"
     "docker-compose"
@@ -100,7 +97,7 @@ let
     "ark"
     "gwenview"
     "okular"
-    "kwrite"
+    "skanpage"
     "kde-partitionmanager"
     "plasma-discover"
     "plasma-discover-flatpak"
@@ -127,7 +124,6 @@ let
     "com.valvesoftware.Steam"
     "org.prismlauncher.PrismLauncher"
     "net.pcsx2.PCSX2"
-    "org.ghidra_sre.Ghidra"
   ];
 
   keyd = pkgs.writeText "keyd.conf" ''
@@ -143,17 +139,6 @@ let
   sddm = pkgs.writeText "10-voidsddm.conf" ''
     [Theme]
     Current=voidsddm
-  '';
-
-  vscodeRepo = pkgs.writeText "vscode.repo" ''
-    [code]
-    name=Visual Studio Code
-    baseurl=https://packages.microsoft.com/yumrepos/vscode
-    enabled=1
-    autorefresh=1
-    type=rpm-md
-    gpgcheck=1
-    gpgkey=https://packages.microsoft.com/keys/microsoft.asc
   '';
 
   grubDefault = pkgs.writeText "grub" ''
@@ -194,7 +179,6 @@ let
         dnf copr enable -y "$copr"
       fi
     done
-    cp --no-preserve=mode ${vscodeRepo} /etc/yum.repos.d/vscode.repo
   '';
 
   selinux = ''

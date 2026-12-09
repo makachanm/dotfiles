@@ -84,7 +84,6 @@ in
               "applications:thorium-browser.desktop"
               "preferred://filemanager"
               "applications:org.kde.konsole.desktop"
-              "applications:com.microsoft.VSCode.desktop"
               "applications:com.slack.Slack.desktop"
               "applications:com.notion.app.desktop.notion.desktop"
               "applications:dev.vencord.Vesktop.desktop"
@@ -349,10 +348,6 @@ in
         LC_MEASUREMENT = "ko_KR.UTF-8";
         LC_MONETARY = "ko_KR.UTF-8";
         LC_NUMERIC = "ko_KR.UTF-8";
-      };
-      kwriterc."KTextEditor View" = {
-        "Auto Color Theme Selection" = false;
-        Theme = "Mono";
       };
       gwenviewrc.MainWindow.MenuBar = "Disabled";
       kuriikwsfilterrc.General = {
