@@ -5,7 +5,6 @@ let
     "mupdf"
     "mupdf-gl"
     "org.kde.kmenuedit"
-    "io.github.vectorgraphics.asymptote"
     "thorium-shell"
     "org.kde.plasma.emojier"
   ];
