@@ -42,13 +42,18 @@ local function highlights()
   hl("StatusLine", { fg = "#e6e6e6", bg = "#242424" })
   hl("StatusLineNC", { fg = "#787878", bg = "#101010" })
   hl("WinSeparator", { fg = "#3c3c3c", bg = "NONE" })
+  hl("Folded", { fg = "#787878", bg = "#181818" })
   hl("Visual", { bg = "#444444" })
   hl("Search", { fg = "#000000", bg = "#90b0d0" })
   hl("SignColumn", { bg = "NONE" })
   hl("DiffAdd", { bg = "#1c2a20" })
-  hl("DiffDelete", { fg = "#4a2c2c", bg = "#261c1c" })
+  hl("DiffDelete", { fg = "#d47070", bg = "#2a1616" })
   hl("DiffChange", { bg = "#1e232b" })
   hl("DiffText", { bg = "#2c3645" })
+  hl("GitSignsDeleteVirtLn", { fg = "#e07878", bg = "#2e1616" })
+  hl("GitSignsDeleteVirtLnInLine", { fg = "#ffb8b8", bg = "#521e1e", bold = true })
+  hl("GitSignsAddPreview", { bg = "#1c2a20" })
+  hl("GitSignsAddLnInline", { bg = "#27472c", bold = true })
 end
 vim.api.nvim_create_autocmd("ColorScheme", { callback = highlights })
 vim.cmd.colorscheme("default")
@@ -80,11 +85,13 @@ vim.api.nvim_create_user_command("Ed", function(opts)
 end, { nargs = "?", complete = "dir" })
 abbrev("ed", "Ed")
 abbrev("bd", "Bd")
+abbrev("gd", "Gd")
 
 local guide = {
   " Esc  hide",
   " :ff  files",
   " :fg  grep",
+  " :gd  git diff",
   " :lg  LazyGit",
   " :tt  btm term",
   "",

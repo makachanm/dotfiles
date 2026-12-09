@@ -63,6 +63,25 @@ return {
         gui = { nerdFontsVersion = "" },
       },
     },
+    picker = {
+      enabled = true,
+      prompt = "> ",
+      icons = {
+        files = { enabled = false, dir = "[D] ", dir_open = "[O] ", file = " " },
+        ui = { selected = "* ", unselected = "  " },
+        git = {
+          commit = "* ",
+          staged = "S",
+          added = "+",
+          deleted = "-",
+          ignored = "I",
+          modified = "~",
+          renamed = "R",
+          unmerged = "!",
+          untracked = "?",
+        },
+      },
+    },
   },
   config = function(_, opts)
     require("snacks").setup(opts)
@@ -70,6 +89,9 @@ return {
     vim.api.nvim_create_autocmd("ColorScheme", { callback = apply_highlights })
     vim.api.nvim_create_user_command("LazyGit", function()
       require("snacks").lazygit()
+    end, {})
+    vim.api.nvim_create_user_command("Gd", function()
+      Snacks.picker.git_diff({ focus = "list" })
     end, {})
     vim.api.nvim_create_user_command("Bd", function(opts)
       if vim.bo.filetype == "snacks_dashboard" and opts.args == "" then
