@@ -150,13 +150,24 @@ in
         ];
       }
       {
-        location = "right";
+        location = "bottom";
         alignment = "right";
         lengthMode = "fit";
         hiding = "autohide";
         floating = true;
         height = 40;
         widgets = [
+          "org.kde.plasma.marginsseparator"
+          {
+            name = "org.forgedRice.plasma.mediacontroller.improved";
+            config.General = {
+              compactProgressHeight = 4;
+              compactShowControls = true;
+              enableScrollingText = false;
+              visualizerPositionCompact = "behind";
+            };
+          }
+          "org.kde.plasma.marginsseparator"
           "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
@@ -167,6 +178,7 @@ in
                 "org.kde.plasma.volume"
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.clipboard"
+                "org.kde.plasma.notifications"
               ];
               shownItems = [
                 "org.kde.plasma.networkmanagement"
@@ -174,34 +186,12 @@ in
                 "org.kde.plasma.volume"
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.clipboard"
+                "org.kde.plasma.notifications"
               ];
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
           }
           "org.kde.plasma.marginsseparator"
-          {
-            name = "org.kde.plasma.advanced-weather-widget";
-            config.General = {
-              alertsProvider = "librewxr";
-              autoDetectLocation = true;
-              compressedBadgePosition = "bottom-center";
-              panelSimpleLayoutType = 2;
-              panelSimpleTempShadowEnabled = false;
-              radarEnabled = false;
-              simpleFontAutoSz = 13;
-              simpleIconAutoSz = 40;
-              simpleIconSizeManual = 24;
-              simplePanelDim = 32;
-              simplePanelIsVertical = true;
-              simplePanelLargeDim = 40;
-              tooltipEnabled = false;
-              weatherProvider = "bbc";
-              widgetLayoutMode = "simple";
-              widgetSimpleDetailsItemIcons = "feelslike=1;humidity=1;pressure=1;dewpoint=1;visibility=1;preciprate=1;precipsum=1;uvindex=1;airquality=1;pollen=1;spaceweather=1;alerts=1;snowcover=1;datetime=1";
-              widgetSimpleDetailsOrder = "humidity;feelslike;airquality";
-            };
-          }
-          "org.kde.plasma.notifications"
         ];
       }
     ];
@@ -301,12 +291,65 @@ in
         ElectricBorderMaximize = false;
         ElectricBorderTiling = false;
       };
+      kdeglobals.KScreen.XwaylandClientsScale = false;
+      kdeglobals."KFileDialog Settings" = {
+        "Allow Expansion" = false;
+        "Automatically select filename extension" = true;
+        "Breadcrumb Navigation" = false;
+        "Decoration position" = 2;
+        "Preview Width" = 328;
+        "Show Full Path" = false;
+        "Show Inline Previews" = true;
+        "Show Preview" = false;
+        "Show Speedbar" = true;
+        "Show hidden files" = false;
+        "Sort by" = "Date";
+        "Sort directories first" = true;
+        "Sort hidden files last" = false;
+        "Sort reversed" = false;
+        "Speedbar Width" = 154;
+        "View Style" = "DetailTree";
+      };
       kwinrc.Effect-overview.BorderActivate = 9;
+      kwinrc.Effect-zoom = {
+        InitialZoom = 2.303391780121849;
+        ZoomFactor = 1.05;
+      };
       ksplashrc.KSplash = {
         Engine = "none";
         Theme = "None";
       };
-      dolphinrc.MainWindow.MenuBar = "Disabled";
+      dolphinrc = {
+        DetailsMode.PreviewSize = 32;
+        "KFileDialog Settings" = {
+          "Places Icons Auto-resize" = false;
+          "Places Icons Static Size" = 22;
+        };
+        MainWindow.MenuBar = "Disabled";
+      };
+      okularrc = {
+        General = {
+          LockSidebar = true;
+          ShowSidebar = false;
+        };
+        MainWindow.MenuBar = "Disabled";
+      };
+      spectaclerc.Annotations = {
+        annotationToolType = 3;
+        freehandShadow = false;
+        freehandStrokeColor = "255,255,255";
+        freehandStrokeWidth = 15;
+        highlighterStrokeColor = "255,255,255";
+        rectangleFillColor = "255,255,255";
+        rectangleShadow = false;
+        rectangleStrokeColor = "0,0,0,0";
+      };
+      "plasma-localerc".Formats = {
+        LANG = "en_US.UTF-8";
+        LC_MEASUREMENT = "ko_KR.UTF-8";
+        LC_MONETARY = "ko_KR.UTF-8";
+        LC_NUMERIC = "ko_KR.UTF-8";
+      };
       kwriterc."KTextEditor View" = {
         "Auto Color Theme Selection" = false;
         Theme = "Mono";
