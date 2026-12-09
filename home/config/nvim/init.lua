@@ -7,7 +7,8 @@ o.swapfile = false
 o.mouse = "a"
 
 o.expandtab = true
-o.shiftwidth = 4
+o.tabstop = 3
+o.shiftwidth = 3
 o.softtabstop = -1
 o.autoindent = true
 
@@ -48,14 +49,17 @@ local function highlights()
   hl("DiffDelete", { fg = "#4a2c2c", bg = "#261c1c" })
   hl("DiffChange", { bg = "#1e232b" })
   hl("DiffText", { bg = "#2c3645" })
-  hl("DiffviewDiffAddAsDelete", { bg = "#261c1c" })
-  hl("DiffviewDiffDelete", { fg = "#3a3a3a", bg = "NONE" })
 end
 vim.api.nvim_create_autocmd("ColorScheme", { callback = highlights })
 vim.cmd.colorscheme("default")
 
 vim.api.nvim_create_autocmd("FileType", {
-  callback = function(args) pcall(vim.treesitter.start, args.buf) end,
+  callback = function(args)
+    pcall(vim.treesitter.start, args.buf)
+    vim.bo[args.buf].tabstop = 3
+    vim.bo[args.buf].shiftwidth = 3
+    vim.bo[args.buf].softtabstop = -1
+  end,
 })
 
 local function abbrev(lhs, rhs)
@@ -63,11 +67,8 @@ local function abbrev(lhs, rhs)
 end
 abbrev("ff", "Telescope find_files")
 abbrev("fg", "Telescope live_grep")
-abbrev("df", "DiffviewOpen")
-abbrev("dh", "DiffviewFileHistory")
-abbrev("dq", "DiffviewClose")
-abbrev("tt", "TermFloat")
-abbrev("tb", "TermBottom")
+abbrev("tt", "TermBottom")
+abbrev("lg", "LazyGit")
 vim.api.nvim_create_user_command("Ed", function(opts)
   local dir = opts.args ~= "" and vim.fn.fnamemodify(vim.fn.expand(opts.args), ":p") or vim.fn.getcwd()
   if vim.fn.isdirectory(dir) == 0 then
@@ -78,26 +79,26 @@ vim.api.nvim_create_user_command("Ed", function(opts)
   vim.cmd("Neotree focus dir=" .. vim.fn.fnameescape(dir))
 end, { nargs = "?", complete = "dir" })
 abbrev("ed", "Ed")
+abbrev("bd", "Bd")
 
 local guide = {
+  " Esc  hide",
+  " :ff  files",
+  " :fg  grep",
+  " :lg  LazyGit",
+  " :tt  btm term",
+  "",
+  " :w   save file",
   " :e   open file",
   " :ed  open dir",
-  " :w   save",
   " :q   quit",
   " :qa  quit all",
-  " :df  open diff",
-  " :dh  commit history",
-  " :dq  close diff",
-  " :ff  find files",
-  " :fg  search text",
-  " :tt  float terminal",
-  " :tb  bottom terminal",
   " dd   delete line",
-  " yy   copy line",
+  " yy   yank line",
   " p    paste",
   " u    undo",
+  " C-r  redo",
 }
-local guide_ns = vim.api.nvim_create_namespace("guide")
 local guide_win
 local function show_guide()
   if guide_win and vim.api.nvim_win_is_valid(guide_win) then
@@ -107,6 +108,10 @@ local function show_guide()
   for _, line in ipairs(guide) do
     width = math.max(width, vim.fn.strdisplaywidth(line) + 1)
   end
+  if vim.o.columns < width + 6 or vim.o.lines < 8 then
+    return
+  end
+  local height = math.min(#guide, math.max(1, vim.o.lines - 4))
   local buf = vim.api.nvim_create_buf(false, true)
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, guide)
   guide_win = vim.api.nvim_open_win(buf, false, {
@@ -114,28 +119,28 @@ local function show_guide()
     row = 1,
     col = vim.o.columns - width - 3,
     width = width,
-    height = #guide,
+    height = height,
     style = "minimal",
     border = "rounded",
     focusable = false,
   })
-  vim.on_key(function(_, typed)
-    if typed ~= "\27" then
-      return
-    end
-    vim.on_key(nil, guide_ns)
-    vim.schedule(function()
-      if vim.api.nvim_win_is_valid(guide_win) then
-        vim.api.nvim_win_close(guide_win, true)
-      end
-    end)
-    return ""
-  end, guide_ns)
 end
+vim.keymap.set("n", "<Esc>", function()
+  if guide_win and vim.api.nvim_win_is_valid(guide_win) then
+    vim.api.nvim_win_close(guide_win, true)
+    guide_win = nil
+    return
+  end
+  vim.cmd.nohlsearch()
+end, { silent = true })
 vim.api.nvim_create_user_command("Guide", show_guide, {})
 abbrev("guide", "Guide")
 vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function() vim.schedule(show_guide) end,
+  callback = function()
+    if #vim.api.nvim_list_uis() > 0 then
+      vim.defer_fn(show_guide, 100)
+    end
+  end,
 })
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

@@ -1,7 +1,7 @@
 return {
   "rcarriga/nvim-notify",
   opts = {
-    top_down = false,
+    top_down = true,
     background_colour = "#121212",
     render = "wrapped-default",
     stages = "static",

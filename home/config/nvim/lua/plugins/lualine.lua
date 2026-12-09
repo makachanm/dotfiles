@@ -17,9 +17,8 @@ local theme = {
 
 local plugin_names = {
   ["neo-tree"] = "Neo-tree",
+  snacks_dashboard = "Dashboard",
   toggleterm = "ToggleTerm",
-  DiffviewFiles = "Diffview",
-  DiffviewFileHistory = "Diffview History",
   TelescopePrompt = "Telescope",
   lazy = "Lazy",
   noice = "Noice",
@@ -112,8 +111,8 @@ return {
     sections = {
       lualine_a = { "mode" },
       lualine_b = {},
-      lualine_c = { filename },
-      lualine_x = {},
+      lualine_c = {},
+      lualine_x = { filename },
       lualine_y = {},
       lualine_z = { branch, "location", "progress" },
     },
