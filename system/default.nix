@@ -111,6 +111,7 @@ let
     "dev.vencord.Vesktop"
     "com.spotify.Client"
     "com.notion.app.desktop.notion"
+    "md.obsidian.Obsidian"
     "org.gimp.GIMP"
     "org.kde.kdenlive"
     "com.obsproject.Studio"
