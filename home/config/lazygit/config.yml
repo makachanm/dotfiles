@@ -1,0 +1,9 @@
+gui:
+  nerdFontsVersion: ""
+  showFileIcons: false
+  showCommandLog: false
+  showRandomTip: false
+  sidePanels:
+    - [files]
+    - [branches, remotes]
+    - [commits]

@@ -74,6 +74,7 @@ in
     "tmux/plugins/tmux-resurrect".source = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect";
     "tmux/plugins/tmux-continuum".source = "${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum";
     "nvim".source = ./config/nvim;
+    "lazygit/config.yml".source = ./config/lazygit/config.yml;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };
 
@@ -126,6 +127,10 @@ in
     "Pictures/wallpaper/PIA26702~orig.png".source = ./assets/wallpaper + "/PIA26702~orig.png";
     "Pictures/wallpaper/untitled_01154_upscaled_4k.png".source = ./assets/wallpaper + "/untitled_01154_upscaled_4k.png";
   };
+
+  home.packages = [
+    pkgs.lazygit
+  ];
 
   home.activation.hideApps = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     for app in ${lib.concatStringsSep " " hiddenApps}; do
