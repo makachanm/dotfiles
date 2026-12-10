@@ -84,6 +84,7 @@ end
 abbrev("ff", "Telescope find_files")
 abbrev("fg", "Telescope live_grep")
 abbrev("tt", "TermBottom")
+abbrev("hd", "Herdr")
 abbrev("lg", "LazyGit")
 vim.api.nvim_create_user_command("Ed", function(opts)
   local dir = opts.args ~= "" and vim.fn.fnamemodify(vim.fn.expand(opts.args), ":p") or vim.fn.getcwd()
@@ -105,6 +106,7 @@ local guide = {
   " :gd  git diff",
   " :lg  LazyGit",
   " :tt  btm term",
+  " :hd  herdr",
   "",
   " :w   save file",
   " :e   open file",
@@ -155,9 +157,15 @@ vim.api.nvim_create_user_command("Guide", show_guide, {})
 abbrev("guide", "Guide")
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
-    if #vim.api.nvim_list_uis() > 0 then
-      vim.defer_fn(show_guide, 100)
+    if #vim.api.nvim_list_uis() == 0 then
+      return
     end
+    for _, arg in ipairs(vim.fn.argv()) do
+      if arg ~= "" and vim.fn.isdirectory(arg) == 0 then
+        return
+      end
+    end
+    vim.defer_fn(show_guide, 100)
   end,
 })
 

@@ -296,7 +296,7 @@ return {
     vim.api.nvim_create_autocmd("VimEnter", {
       callback = function()
         vim.schedule(function()
-          if vim.fn.isdirectory(vim.api.nvim_buf_get_name(0)) == 0 then
+          if vim.fn.argc(-1) == 0 then
             vim.cmd("Neotree show")
           end
         end)
