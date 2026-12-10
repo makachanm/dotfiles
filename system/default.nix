@@ -256,6 +256,17 @@ let
     fi
   '';
 
+  neovide = asUser ''
+    if [ ! -x "$HOME/.local/bin/neovide" ]; then
+      mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/scalable/apps"
+      curl -fsSL https://github.com/neovide/neovide/releases/latest/download/neovide-linux-x86_64.tar.gz | tar xz -C "$HOME/.local/bin" neovide
+      chmod +x "$HOME/.local/bin/neovide"
+      curl -fsSL https://raw.githubusercontent.com/neovide/neovide/main/assets/neovide.svg -o "$HOME/.local/share/icons/hicolor/scalable/apps/neovide.svg"
+      curl -fsSL https://raw.githubusercontent.com/neovide/neovide/main/assets/neovide.desktop | sed "s|^Exec=neovide|Exec=$HOME/.local/bin/neovide|" > "$HOME/.local/share/applications/neovide.desktop"
+      command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+    fi
+  '';
+
   claude = asUser ''
     if [ ! -x "$HOME/.local/bin/claude" ]; then
       curl -fsSL https://claude.ai/install.sh | bash
@@ -370,6 +381,7 @@ pkgs.writeShellScript "system-apply" ''
   ${grub}
   ${plymouth}
   ${herdr}
+  ${neovide}
   ${claude}
   ${opencode}
   ${agy}

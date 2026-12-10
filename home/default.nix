@@ -70,6 +70,7 @@ in
     "tmux/plugins/tmux-resurrect".source = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect";
     "tmux/plugins/tmux-continuum".source = "${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum";
     "nvim".source = ./config/nvim;
+    "neovide/config.toml".source = ./config/neovide/config.toml;
     "lazygit/config.yml".source = ./config/lazygit/config.yml;
     "thorium/thorium-flags.conf".text = thoriumFlags;
   };

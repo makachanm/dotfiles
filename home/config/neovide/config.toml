@@ -1,0 +1,5 @@
+[font]
+normal = ["Nordwand Mono", "Noto Sans Mono CJK KR", "Noto Sans Mono"]
+size = 13.0
+hinting = "slight"
+edging = "subpixelantialias"
