@@ -16,8 +16,6 @@ let
     "plasma-integration"
     "plasma-breeze"
     "kinfocenter"
-    "gns3-server"
-    "gns3-gui"
     "kime"
     "zsh"
     "git"
@@ -102,6 +100,13 @@ let
     "plasma-discover"
     "plasma-discover-flatpak"
     "plasma-systemmonitor"
+    "kde-connect"
+    "kwalletmanager5"
+    "kfind"
+    "okteta"
+    "kcolorchooser"
+    "kcharselect"
+    "kolourpaint"
   ];
 
   flatpaks = [
@@ -111,6 +116,7 @@ let
     "dev.vencord.Vesktop"
     "com.spotify.Client"
     "com.notion.app.desktop.notion"
+    "md.obsidian.Obsidian"
     "org.gimp.GIMP"
     "org.kde.kdenlive"
     "com.obsproject.Studio"
@@ -118,9 +124,10 @@ let
     "org.libreoffice.LibreOffice"
     "com.transmissionbt.Transmission"
     "org.kde.filelight"
-    "org.kde.massif-visualizer"
     "org.kde.krdc"
     "org.kde.isoimagewriter"
+    "org.kde.kleopatra"
+    "org.kde.kjournaldbrowser"
     "com.valvesoftware.Steam"
     "org.prismlauncher.PrismLauncher"
     "net.pcsx2.PCSX2"
@@ -341,6 +348,12 @@ let
     fi
   '';
 
+  wrangler = asUser ''
+    if [ ! -x "$HOME/.local/bin/wrangler" ]; then
+      npm install -g -s --prefix "$HOME/.local" wrangler
+    fi
+  '';
+
   taplo = asUser ''
     if [ ! -x "$HOME/.local/bin/taplo" ]; then
       mkdir -p "$HOME/.local/bin"
@@ -394,6 +407,7 @@ pkgs.writeShellScript "system-apply" ''
   ${typescript}
   ${vscodeLs}
   ${yamlLs}
+  ${wrangler}
   ${taplo}
   ${flatpak}
 ''
