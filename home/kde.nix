@@ -84,7 +84,7 @@ in
               "applications:thorium-browser.desktop"
               "preferred://filemanager"
               "applications:nvim.desktop"
-              "applications:org.speedcrunch.SpeedCrunch.desktop"
+              "applications:io.github.Qalculate.qalculate-qt.desktop"
               "applications:org.kde.konsole.desktop"
               "applications:com.slack.Slack.desktop"
               "applications:com.notion.app.desktop.notion.desktop"
