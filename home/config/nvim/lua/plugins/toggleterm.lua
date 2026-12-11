@@ -12,6 +12,30 @@ return {
   config = function(_, opts)
     require("toggleterm").setup(opts)
 
+    local ui = require("toggleterm.ui")
+    local terms = require("toggleterm.terminal")
+    local orig_open_split = ui.open_split
+    ui.open_split = function(size, term)
+      local orig_find = ui.find_open_windows
+      ui.find_open_windows = function(comparator)
+        local _, wins = orig_find(comparator)
+        local same_dir = {}
+        local cur_tab = vim.api.nvim_get_current_tabpage()
+        for _, w in ipairs(wins) do
+          local t = terms.get(w.term_id, true)
+          if t and t.direction == term.direction and vim.api.nvim_win_get_tabpage(w.window) == cur_tab then
+            table.insert(same_dir, w)
+          end
+        end
+        return #same_dir > 0, same_dir
+      end
+      local ok, err = pcall(orig_open_split, size, term)
+      ui.find_open_windows = orig_find
+      if not ok then
+        error(err)
+      end
+    end
+
     vim.api.nvim_create_autocmd("TermOpen", {
       pattern = "term://*#toggleterm#*",
       callback = function(ev)
