@@ -63,7 +63,7 @@ in
   };
 
   xdg.configFile = {
-    "autostart/tailscale-systray.desktop" = autostart "Tailscale" "tailscale systray";
+    "autostart/org.fkoehler.KTailctl.desktop" = autostart "KTailctl" "flatpak run --command=ktailctl org.fkoehler.KTailctl";
     "autostart/kime-osd.desktop" = autostart "kime OSD" "${kimeOsd}";
     "kime/config.yaml".source = ./config/kime/config.yaml;
     "tmux/tmux.conf".source = ./config/tmux/tmux.conf;

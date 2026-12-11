@@ -69,6 +69,7 @@ in
             name = "org.kde.plasma.kickerdash";
             config.General = {
               customButtonImage = "application-menu";
+              highlightNewlyInstalledApps = false;
               useCustomButtonImage = true;
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Space'; }";
