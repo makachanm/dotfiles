@@ -114,6 +114,7 @@ let
     "kwalletmanager5"
     "kweather"
     "kclock"
+    "cava"
   ];
 
   flatpaks = [
