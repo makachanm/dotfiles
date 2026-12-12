@@ -65,17 +65,36 @@ in
         floating = false;
         opacity = "opaque";
         widgets = [
-          {
-            name = "org.kde.plasma.kickerdash";
-            config.General = {
-              customButtonImage = "application-menu";
-              highlightNewlyInstalledApps = false;
-              useCustomButtonImage = true;
-            };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Space'; }";
-          }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.pager"
+          {
+            name = "org.kde.plasma.panelspacer";
+            config.General = {
+              expanding = false;
+              length = 5;
+            };
+          }
+          {
+            name = "org.forgedRice.plasma.mediacontroller.improved";
+            config.General = {
+              accentColorSource = "art";
+              compactAlbumArt = "auto";
+              compactAlbumArtShape = "fit";
+              compactAlbumArtSize = 25;
+              compactMaxWidth = 10;
+              compactProgressColorSource = "art";
+              compactProgressHeight = 4;
+              compactProgressPosition = "bottom";
+              compactShowProgress = true;
+              enableScrollingText = false;
+              expandedBackgroundSource = "theme";
+              hideWhenIdle = true;
+              visualizerBars = 40;
+              visualizerBehindOpacity = 0.2;
+              visualizerColorSource = "art";
+              visualizerPositionCompact = "behind";
+            };
+          }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -84,7 +103,7 @@ in
               "preferred://browser"
               "applications:thorium-browser.desktop"
               "preferred://filemanager"
-              "applications:neovide.desktop"
+              "applications:nvim-qt.desktop"
               "applications:com.slack.Slack.desktop"
               "applications:md.obsidian.Obsidian.desktop"
               "applications:dev.vencord.Vesktop.desktop"
@@ -158,15 +177,6 @@ in
         height = 40;
         widgets = [
           "org.kde.plasma.marginsseparator"
-          {
-            name = "org.forgedRice.plasma.mediacontroller.improved";
-            config.General = {
-              compactProgressHeight = 4;
-              compactShowControls = true;
-              enableScrollingText = false;
-              visualizerPositionCompact = "behind";
-            };
-          }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.marginsseparator"
           {
@@ -190,6 +200,15 @@ in
               ];
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
+          }
+          {
+            name = "org.kde.plasma.kickerdash";
+            config.General = {
+              highlightNewlyInstalledApps = false;
+              showRecentApps = false;
+              showRecentDocs = false;
+            };
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
           "org.kde.plasma.marginsseparator"
         ];
@@ -233,7 +252,7 @@ in
         "Lock Session" = [ "Meta+L" "Screensaver" ];
         "Log Out" = [ "Meta+Shift+Esc" "Ctrl+Alt+Del" ];
       };
-      "services/org.kde.krunner.desktop"._launch = "Alt+Space";
+      "services/org.kde.krunner.desktop"._launch = "Meta+Space";
       "services/org.kde.dolphin.desktop"._launch = [ ];
       "services/org.kde.spectacle.desktop" = {
         RectangularRegionScreenShot = "Meta+X";
