@@ -14,7 +14,7 @@ in
       lookAndFeel = "org.kde.breezedark.desktop";
       colorScheme = "BreezeDark";
       iconTheme = "breeze-dark";
-      wallpaper = "${config.home.homeDirectory}/Pictures/wallpaper/untitled_01154_upscaled_4k.png";
+      wallpaper = "${config.home.homeDirectory}/Pictures/wallpaper/kita.png";
     };
 
     fonts = {
@@ -61,7 +61,7 @@ in
     panels = [
       {
         location = "top";
-        height = 38;
+        height = 39;
         floating = false;
         opacity = "opaque";
         widgets = [
@@ -74,14 +74,23 @@ in
               length = 5;
             };
           }
+          "org.kde.plasma.weather"
+          "org.kde.plasma.keyboardindicator"
+          {
+            name = "org.kde.plasma.panelspacer";
+            config.General = {
+              expanding = false;
+              length = 5;
+            };
+          }
           {
             name = "org.forgedRice.plasma.mediacontroller.improved";
             config.General = {
               accentColorSource = "art";
-              compactAlbumArt = "auto";
+              compactAlbumArt = "hide";
               compactAlbumArtShape = "fit";
               compactAlbumArtSize = 25;
-              compactMaxWidth = 10;
+              compactMaxWidth = 5;
               compactProgressColorSource = "art";
               compactProgressHeight = 4;
               compactProgressPosition = "bottom";
@@ -93,10 +102,12 @@ in
               visualizerBehindOpacity = 0.2;
               visualizerColorSource = "art";
               visualizerPositionCompact = "behind";
+              visualizerUseRealAudio = true;
             };
           }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
+          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.icontasks";
             config.General.launchers = [
@@ -113,6 +124,7 @@ in
               "applications:org.prismlauncher.PrismLauncher.desktop"
             ];
           }
+          "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           "org.kde.plasma.marginsseparator"
           {
