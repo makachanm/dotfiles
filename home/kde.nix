@@ -22,7 +22,7 @@ in
       menu = { family = "IBM Plex Sans KR"; pointSize = 10; };
       toolbar = { family = "IBM Plex Sans KR"; pointSize = 10; };
       small = { family = "IBM Plex Sans KR"; pointSize = 8; };
-      fixedWidth = { family = "Nordwand Mono"; pointSize = 10; };
+      fixedWidth = { family = "Monoplex KR"; pointSize = 10; };
     };
 
     powerdevil = {
@@ -385,7 +385,7 @@ in
     profiles.Mono = {
       colorScheme = "Mono";
       font = {
-        name = "Nordwand Mono";
+        name = "Monoplex KR";
         size = 13;
       };
       extraConfig = {

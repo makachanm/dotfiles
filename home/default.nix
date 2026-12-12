@@ -7,6 +7,10 @@ let
     "org.kde.plasma.emojier"
   ];
   kimeOsd = pkgs.writeShellScript "kime-osd" (builtins.readFile ./config/kime/kime-osd);
+  monoplexKr = pkgs.fetchzip {
+    url = "https://github.com/y-kim/monoplex/releases/download/monoplex-kr-1.3.0/MonoplexKR_v1.3.0.zip";
+    hash = "sha256-xS7roeLI3f1AcVM0SxxEOATVNBBCQcKhxWhltqpUyU4=";
+  };
   imeFlags = "--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3";
   thoriumFlags = imeFlags + " --password-store=basic";
   autostart = name: exec: {
@@ -56,7 +60,7 @@ in
     hinting = "slight";
     subpixelRendering = "rgb";
     defaultFonts.monospace = [
-      "Nordwand Mono"
+      "Monoplex KR"
       "Noto Sans Mono CJK KR"
       "Noto Sans Mono"
     ];
@@ -97,6 +101,7 @@ in
       MimeType=x-scheme-handler/discord;
     '';
     "fonts/NordwandMono".source = ./assets/fonts/NordwandMono;
+    "fonts/MonoplexKR".source = monoplexKr;
   };
 
   home.file = {
