@@ -85,6 +85,7 @@ vim.api.nvim_create_user_command("Ed", function(opts)
   vim.cmd("Neotree focus dir=" .. vim.fn.fnameescape(dir))
 end, { nargs = "?", complete = "dir" })
 abbrev("ed", "Ed")
+abbrev("en", "enew")
 abbrev("bd", "Bd")
 abbrev("gd", "Gd")
 
@@ -99,6 +100,7 @@ local guide = {
   "",
   " :w   save file",
   " :e   open file",
+  " :en  new buf",
   " :ed  open dir",
   " :q   quit",
   " :qa  quit all",
