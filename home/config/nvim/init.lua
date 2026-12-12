@@ -31,17 +31,6 @@ o.signcolumn = "yes"
 o.termguicolors = true
 o.background = "dark"
 
-if vim.g.neovide then
-  vim.g.neovide_pixel_geometry = "RGBH"
-  vim.g.neovide_text_gamma = 0.8
-  vim.g.neovide_text_contrast = 0.1
-  vim.g.neovide_cursor_animation_length = 0
-  vim.g.neovide_cursor_short_animation_length = 0
-  vim.g.neovide_cursor_trail_size = 0
-  vim.g.neovide_cursor_animate_in_insert_mode = false
-  vim.g.neovide_cursor_animate_command_line = false
-end
-
 local function highlights()
   local hl = function(name, val) vim.api.nvim_set_hl(0, name, val) end
   hl("Normal", { bg = "NONE" })
