@@ -5,6 +5,54 @@ let
     hash = "sha256-BNINtARJ7IVZB2cUi9j5U2d+RNAdFvcGr6x8c8YR4Hk=";
     stripRoot = false;
   };
+  advancedWeatherWidgetSrc = pkgs.fetchzip {
+    url = "https://github.com/pnedyalkov91/advanced-weather-widget/releases/download/1.9.2/advanced-weather-widget.plasmoid";
+    extension = "zip";
+    hash = "sha256-yjz68z4L64YmDYmyK53AhHj9ChynTtW1Z+ZhVmplxGM=";
+    stripRoot = false;
+  };
+  advancedWeatherWidget = pkgs.runCommand "advanced-weather-widget" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    cp -r --no-preserve=mode ${advancedWeatherWidgetSrc} $out
+    python3 - <<'PY' "$out"
+    import pathlib, sys
+    root = pathlib.Path(sys.argv[1])
+
+    def patch(rel, replacements):
+        p = root / rel
+        text = p.read_text()
+        for old, new in replacements:
+            assert old in text, f"Missing target in {rel}: {old!r}"
+            text = text.replace(old, new, 1)
+        p.write_text(text)
+
+    patch("contents/ui/TooltipContent.qml", [
+        ("readonly property int ttMaxWidth: ttWidthAuto ? 480 : Math.max(200, ttWidthManual)",
+         "readonly property int ttMaxWidth: ttWidthAuto ? 560 : Math.max(200, ttWidthManual)"),
+        ("var effectiveCols = Math.min(3, _ttItemCount);\n        // Each column: icon + 5px spacing + ~100px text + 10px col spacing\n        var colW = ttIconSize + 5 + 100 + 10;",
+         "var effectiveCols = Math.min(2, _ttItemCount);\n        var colW = ttIconSize + 5 + 150 + 10;"),
+        ("return Kirigami.Theme.defaultFont;",
+         "return Qt.font({ family: \"IBM Plex Sans\", pixelSize: Math.max(16, Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.35)) });"),
+        ("font.pixelSize: Kirigami.Theme.smallFont.pixelSize",
+         "font.pixelSize: Math.max(13, ttRoot.ttFont.pixelSize - 2)\n            font.family: ttRoot.ttFont.family"),
+        ("columns: 3",
+         "columns: Math.min(2, Math.max(1, ttIconRepeater.count))"),
+        ("var pTxt = r.precipValue(r.precipMmh);",
+         "var pTxt = W.isNotSupported(r.precipMmh) && r.dailyData && r.dailyData.length > 0 && !isNaN(r.dailyData[0].precipProb) ? Math.round(r.dailyData[0].precipProb) + \"%\" : r.precipValue(r.precipMmh);"),
+    ])
+
+    patch("contents/ui/SimpleView.qml", [
+        ("case \"preciprate\":   return weatherRoot.precipValue(weatherRoot.precipMmh);",
+         "case \"preciprate\":   return W.isNotSupported(weatherRoot.precipMmh) && weatherRoot.dailyData && weatherRoot.dailyData.length > 0 && !isNaN(weatherRoot.dailyData[0].precipProb) ? Math.round(weatherRoot.dailyData[0].precipProb) + \"%\" : weatherRoot.precipValue(weatherRoot.precipMmh);"),
+    ])
+    PY
+  '';
+  fixedSpacer = length: {
+    name = "org.kde.plasma.panelspacer";
+    config.General = {
+      expanding = false;
+      inherit length;
+    };
+  };
 in
 {
   programs.plasma = {
@@ -67,23 +115,9 @@ in
         extraSettings = "if (isPlasma6) { panel.floatingApplets = true; }";
         widgets = [
           "org.kde.plasma.marginsseparator"
+          (fixedSpacer 5)
           "org.kde.plasma.pager"
-          {
-            name = "org.kde.plasma.panelspacer";
-            config.General = {
-              expanding = false;
-              length = 5;
-            };
-          }
-          "org.kde.plasma.weather"
-          "org.kde.plasma.keyboardindicator"
-          {
-            name = "org.kde.plasma.panelspacer";
-            config.General = {
-              expanding = false;
-              length = 5;
-            };
-          }
+          (fixedSpacer 5)
           {
             name = "org.forgedRice.plasma.mediacontroller.improved";
             config.General = {
@@ -128,6 +162,8 @@ in
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           "org.kde.plasma.marginsseparator"
+          "org.kde.plasma.keyboardindicator"
+          (fixedSpacer 3)
           {
             name = "org.kde.plasma.kvitals";
             config.General = {
@@ -145,24 +181,45 @@ in
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
           }
-          "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.marginsseparator"
           {
-            name = "io.github.fosvcat.betterkdebattery";
+            name = "org.kde.plasma.advanced-weather-widget";
             config.General = {
-              colorCharging = "#ffffff";
-              colorLow = "#da4453";
-              colorProfilePerformance = "#aa0000";
-              colorProfilePowerSaver = "#00aa00";
-              emptyOpacity = 30;
-              numberFollowsRingColor = false;
-              numberSize = 130;
-              numberWeight = 2;
-              profileIndicatorSize = 130;
-              ringScale = 130;
-              ringThicknessScale = 70;
-              sleepBlockedSymbol = 0;
+              autoDetectLocation = true;
+              weatherProvider = "bbc";
+              alertNotificationsEnabled = false;
+              notificationSpaceWeatherEnabled = false;
+              panelInfoMode = "simple";
+              panelSimpleLayoutType = 0;
+              panelSimpleHorizontalContent = "icon_only";
+              panelSimpleIconStyle = "symbolic";
+              simpleIconSizeMode = "auto";
+              panelUseSystemFont = false;
+              panelFontFamily = "IBM Plex Sans";
+              panelFontSize = 9;
+              panelFontBold = false;
+              tooltipItemOrder = "temperature;condition;humidity;preciprate";
+              tooltipIconSize = 24;
+              tooltipIconTheme = "symbolic";
+              tooltipSymbolicVariant = "light";
+              widgetLayoutMode = "simple";
+              widgetMinWidthMode = "manual";
+              widgetMinWidth = 600;
+              widgetMinHeightMode = "manual";
+              widgetMinHeight = 400;
+              widgetSimpleDetailsOrder = "humidity;preciprate";
+              simpleShowSunriseSunset = false;
+              simpleShowForecastCompass = false;
+              forecastDays = 5;
+              widgetIconTheme = "symbolic";
+              radarEnabled = false;
+              useSystemFont = false;
+              fontFamily = "IBM Plex Sans";
+              fontSize = 16;
             };
+          }
+          {
+            name = "org.kde.plasma.battery";
+            config.General.showPercentage = true;
           }
           {
             name = "org.kde.plasma.digitalclock";
@@ -430,4 +487,5 @@ in
   ];
 
   home.file.".local/share/kwin/scripts/karousel".source = "${karousel}/karousel";
+  xdg.dataFile."plasma/plasmoids/org.kde.plasma.advanced-weather-widget".source = advancedWeatherWidget;
 }
