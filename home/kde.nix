@@ -208,8 +208,6 @@ in
         height = 40;
         widgets = [
           "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
             config.General = {
