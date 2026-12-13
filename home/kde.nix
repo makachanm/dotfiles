@@ -30,6 +30,11 @@ in
       wallpaper = "${config.home.homeDirectory}/Pictures/wallpaper/kita.png";
     };
 
+    kscreenlocker.appearance = {
+      wallpaper = config.programs.plasma.workspace.wallpaper;
+      showMediaControls = false;
+    };
+
     fonts = {
       general = { family = "IBM Plex Sans KR"; pointSize = 10; };
       menu = { family = "IBM Plex Sans KR"; pointSize = 10; };
@@ -80,9 +85,8 @@ in
         extraSettings = "if (isPlasma6) { panel.floatingApplets = true; }";
         widgets = [
           "org.kde.plasma.marginsseparator"
-          (fixedSpacer 5)
           "org.kde.plasma.pager"
-          (fixedSpacer 5)
+          (fixedSpacer 4)
           {
             name = "org.forgedRice.plasma.mediacontroller.improved";
             config.General = {
@@ -107,7 +111,6 @@ in
           }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
-          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.icontasks";
             config.General.launchers = [
@@ -124,24 +127,6 @@ in
               "applications:org.prismlauncher.PrismLauncher.desktop"
             ];
           }
-          "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.panelspacer"
-          "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.keyboardindicator"
-          (fixedSpacer 3)
-          {
-            name = "org.kde.plasma.kvitals";
-            config.General = {
-              backgroundType = "translucent";
-              fontFamily = "IBM Plex Sans Medm";
-              iconSize = 18;
-              labelOpacity = 1;
-              mergeFamilyMetrics = false;
-              pinnedMetrics = "cpu/usage,ram/percentage,bat/power";
-              showSeparators = false;
-            };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
-          }
           {
             name = "org.kde.plasma.advanced-weather-widget";
             config.General = {
@@ -150,10 +135,12 @@ in
               alertNotificationsEnabled = false;
               notificationSpaceWeatherEnabled = false;
               panelInfoMode = "simple";
-              panelSimpleLayoutType = 0;
+              panelSimpleLayoutType = 2;
               panelSimpleHorizontalContent = "icon_only";
-              panelSimpleIconStyle = "symbolic";
-              simpleIconSizeMode = "auto";
+              panelSimpleIconStyle = "colorful";
+              panelSimpleTempShadowEnabled = false;
+              simpleIconSizeMode = "manual";
+              simpleIconSizeManual = 32;
               panelUseSystemFont = false;
               panelFontFamily = "IBM Plex Sans";
               panelFontSize = 9;
@@ -178,6 +165,22 @@ in
               fontSize = 16;
             };
           }
+          "org.kde.plasma.panelspacer"
+          "org.kde.plasma.marginsseparator"
+          {
+            name = "org.kde.plasma.kvitals";
+            config.General = {
+              backgroundType = "translucent";
+              fontFamily = "IBM Plex Sans Medm";
+              iconSize = 18;
+              labelOpacity = 1;
+              mergeFamilyMetrics = false;
+              pinnedMetrics = "cpu/usage,ram/percentage,bat/power";
+              showSeparators = false;
+            };
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
+          }
+          (fixedSpacer 4)
           {
             name = "org.kde.plasma.battery";
             config.General.showPercentage = true;
@@ -196,6 +199,7 @@ in
               use24hFormat = 0;
             };
           }
+          "org.kde.plasma.notifications"
           "org.kde.plasma.marginsseparator"
         ];
       }
@@ -217,7 +221,6 @@ in
                 "org.kde.plasma.volume"
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.clipboard"
-                "org.kde.plasma.notifications"
               ];
               shownItems = [
                 "org.kde.plasma.networkmanagement"
@@ -225,7 +228,6 @@ in
                 "org.kde.plasma.volume"
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.clipboard"
-                "org.kde.plasma.notifications"
               ];
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
@@ -404,7 +406,7 @@ in
         KeywordDelimiter = ":";
         UsePreferredWebShortcutsOnly = false;
       };
-      plasmanotifyrc.Notifications.PopupPosition = "BottomRight";
+      plasmanotifyrc.Notifications.PopupPosition = "TopRight";
     };
   };
 
