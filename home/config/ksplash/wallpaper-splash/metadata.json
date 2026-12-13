@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "wallpaper-splash",
+        "Name": "Wallpaper Blur",
+        "Description": "Unblur desktop wallpaper on Plasma startup"
+    },
+    "X-Plasma-APIVersion": "2"
+}

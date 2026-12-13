@@ -18,7 +18,13 @@ let
       inherit length;
     };
   };
-  capslockOsd = pkgs.writeShellScript "capslock-osd" (builtins.readFile ./config/osd/capslock-osd);
+  inputOsd = pkgs.writeShellScript "input-osd" (builtins.readFile ./config/osd/input-osd);
+  wallpaperSplash = pkgs.runCommand "wallpaper-splash" { } ''
+    cp -r ${./config/ksplash/wallpaper-splash} $out
+    chmod -R u+w $out
+    substituteInPlace $out/contents/splash/Splash.qml \
+      --replace-fail "@wallpaper@" ${lib.escapeShellArg config.programs.plasma.workspace.wallpaper}
+  '';
 in
 {
   programs.plasma = {
@@ -367,8 +373,8 @@ in
         ZoomFactor = 1.05;
       };
       ksplashrc.KSplash = {
-        Engine = "none";
-        Theme = "None";
+        Engine = "KSplashQML";
+        Theme = "wallpaper-splash";
       };
       dolphinrc = {
         DetailsMode.PreviewSize = 32;
@@ -449,16 +455,19 @@ in
   ];
 
   home.file.".local/share/kwin/scripts/karousel".source = "${karousel}/karousel";
-  xdg.dataFile."plasma/plasmoids/org.kde.plasma.advanced-weather-widget".source = advancedWeatherWidget;
+  xdg.dataFile = {
+    "plasma/plasmoids/org.kde.plasma.advanced-weather-widget".source = advancedWeatherWidget;
+    "plasma/look-and-feel/wallpaper-splash".source = wallpaperSplash;
+  };
 
-  systemd.user.services.capslock-osd = {
+  systemd.user.services.input-osd = {
     Unit = {
-      Description = "Caps Lock OSD indicator for KDE Plasma";
+      Description = "Input and Caps Lock OSD indicator for KDE Plasma";
       After = [ "plasma-workspace-wayland.target" ];
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
-      ExecStart = "${capslockOsd}";
+      ExecStart = "${inputOsd}";
       Restart = "on-failure";
       RestartSec = 2;
     };
