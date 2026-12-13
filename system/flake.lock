@@ -18,25 +18,7 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
-        "voidsddm": "voidsddm"
-      }
-    },
-    "voidsddm": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1775926784,
-        "narHash": "sha256-Kt/ZoxLP6sJl3SvfPBhliI+D+d7OYKnd/kDgMzIXPxU=",
-        "owner": "talyamm",
-        "repo": "voidsddm",
-        "rev": "d83e217bac17ed768681e4f741ae255f4a76ca60",
-        "type": "github"
-      },
-      "original": {
-        "owner": "talyamm",
-        "repo": "voidsddm",
-        "rev": "d83e217bac17ed768681e4f741ae255f4a76ca60",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

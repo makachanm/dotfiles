@@ -1,4 +1,4 @@
-{ pkgs, voidsddm }:
+{ pkgs }:
 let
   user = "maka";
 
@@ -10,6 +10,8 @@ let
     "xdg-desktop-portal-kde"
     "sddm"
     "sddm-wayland-plasma"
+    "sddm-breeze"
+    "sddm-kcm"
     "keyd"
     "tuned-ppd"
     "thermald"
@@ -145,9 +147,10 @@ let
     leftshift+leftmeta+f23 = sysrq
   '';
 
-  sddm = pkgs.writeText "10-voidsddm.conf" ''
+  sddm = pkgs.writeText "10-breeze.conf" ''
     [Theme]
-    Current=voidsddm
+    Current=breeze
+    CursorTheme=breeze_cursors
   '';
 
   grubDefault = pkgs.writeText "grub" ''
@@ -245,11 +248,9 @@ let
 
   sddmConfig = ''
     mkdir -p /etc/sddm.conf.d
-    cp --no-preserve=mode ${sddm} /etc/sddm.conf.d/10-voidsddm.conf
-    if ! diff -rq ${voidsddm} /usr/share/sddm/themes/voidsddm >/dev/null 2>&1; then
-      rm -rf /usr/share/sddm/themes/voidsddm
-      cp -r --no-preserve=mode ${voidsddm} /usr/share/sddm/themes/voidsddm
-    fi
+    rm -f /etc/sddm.conf.d/10-voidsddm.conf
+    rm -rf /usr/share/sddm/themes/voidsddm
+    cp --no-preserve=mode ${sddm} /etc/sddm.conf.d/10-breeze.conf
   '';
 
   grub = ''
