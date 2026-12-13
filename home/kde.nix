@@ -18,6 +18,7 @@ let
       inherit length;
     };
   };
+  capslockOsd = pkgs.writeShellScript "capslock-osd" (builtins.readFile ./config/osd/capslock-osd);
 in
 {
   programs.plasma = {
@@ -449,4 +450,18 @@ in
 
   home.file.".local/share/kwin/scripts/karousel".source = "${karousel}/karousel";
   xdg.dataFile."plasma/plasmoids/org.kde.plasma.advanced-weather-widget".source = advancedWeatherWidget;
+
+  systemd.user.services.capslock-osd = {
+    Unit = {
+      Description = "Caps Lock OSD indicator for KDE Plasma";
+      After = [ "plasma-workspace-wayland.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${capslockOsd}";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install.WantedBy = [ "plasma-workspace-wayland.target" ];
+  };
 }
