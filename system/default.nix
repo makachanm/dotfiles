@@ -114,7 +114,6 @@ let
     "krdc"
     "skanlite"
     "kwalletmanager5"
-    "kweather"
     "kclock"
     "cava"
   ];
