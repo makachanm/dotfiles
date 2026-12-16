@@ -413,7 +413,7 @@ in
         KeywordDelimiter = ":";
         UsePreferredWebShortcutsOnly = false;
       };
-      plasmanotifyrc.Notifications.PopupPosition = "TopRight";
+      plasmanotifyrc.Notifications.PopupPosition = "BottomRight";
     };
   };
 
