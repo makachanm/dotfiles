@@ -18,7 +18,21 @@ let
       inherit length;
     };
   };
-  inputOsd = pkgs.writeShellScript "input-osd" (builtins.readFile ./config/osd/input-osd);
+  kimeOsd = pkgs.writeShellScript "kime-osd" (builtins.readFile ./config/osd/kime-osd);
+  capslockOsd = pkgs.writeShellScript "capslock-osd" (builtins.readFile ./config/osd/capslock-osd);
+  osdService = description: exec: {
+    Unit = {
+      Description = description;
+      After = [ "plasma-workspace-wayland.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${exec}";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install.WantedBy = [ "plasma-workspace-wayland.target" ];
+  };
   wallpaperSplash = pkgs.runCommand "wallpaper-splash" { } ''
     cp -r ${./config/ksplash/wallpaper-splash} $out
     chmod -R u+w $out
@@ -460,17 +474,8 @@ in
     "plasma/look-and-feel/wallpaper-splash".source = wallpaperSplash;
   };
 
-  systemd.user.services.input-osd = {
-    Unit = {
-      Description = "Input and Caps Lock OSD indicator for KDE Plasma";
-      After = [ "plasma-workspace-wayland.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Service = {
-      ExecStart = "${inputOsd}";
-      Restart = "on-failure";
-      RestartSec = 2;
-    };
-    Install.WantedBy = [ "plasma-workspace-wayland.target" ];
+  systemd.user.services = {
+    kime-osd = osdService "kime input method OSD indicator for KDE Plasma" kimeOsd;
+    capslock-osd = osdService "Caps Lock OSD indicator for KDE Plasma" capslockOsd;
   };
 }

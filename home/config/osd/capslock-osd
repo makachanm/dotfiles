@@ -1,0 +1,44 @@
+#!/bin/sh
+
+caps_state() {
+  for f in /sys/class/leds/*::capslock/brightness; do
+    [ -r "$f" ] || continue
+    read -r v < "$f" || continue
+    if [ "$v" != "0" ]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+if caps_state; then
+  last=1
+else
+  last=0
+fi
+
+exec 9< <(while :; do sleep 3600; done)
+sleep_pid=$!
+trap 'exec 9<&-; kill "$sleep_pid" 2>/dev/null || true' EXIT INT TERM
+
+while :; do
+  read -r -t 0.1 <&9
+  [ $? -le 128 ] && exit 1
+
+  if caps_state; then
+    cur=1
+  else
+    cur=0
+  fi
+  [ "$cur" = "$last" ] && continue
+  last=$cur
+  if [ "$cur" = "1" ]; then
+    icon=keyboard-caps-enabled
+    text="Caps Lock ON"
+  else
+    icon=keyboard-caps-disabled
+    text="Caps Lock OFF"
+  fi
+  gdbus call --session --dest org.kde.plasmashell --object-path /org/kde/osdService \
+    --method org.kde.osdService.showText "$icon" "$text" >/dev/null 2>&1
+done
