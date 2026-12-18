@@ -6,6 +6,70 @@ let
     "thorium-shell"
     "org.kde.plasma.emojier"
   ];
+  textMimes = [
+    "text/plain"
+    "text/english"
+    "text/markdown"
+    "text/csv"
+    "text/tab-separated-values"
+    "text/org"
+    "text/richtext"
+    "text/enriched"
+    "text/css"
+    "text/javascript"
+    "text/rust"
+    "text/tcl"
+    "text/troff"
+    "text/vnd.typst"
+    "text/x-authors"
+    "text/x-c"
+    "text/x-c++"
+    "text/x-c++hdr"
+    "text/x-c++src"
+    "text/x-changelog"
+    "text/x-chdr"
+    "text/x-cmake"
+    "text/x-copying"
+    "text/x-credits"
+    "text/x-csharp"
+    "text/x-csrc"
+    "text/x-dockerfile"
+    "text/x-go"
+    "text/x-haskell"
+    "text/x-java"
+    "text/x-log"
+    "text/x-lua"
+    "text/x-makefile"
+    "text/x-meson"
+    "text/x-nix"
+    "text/x-patch"
+    "text/x-python"
+    "text/x-python2"
+    "text/x-python3"
+    "text/x-readme"
+    "text/x-shellscript"
+    "text/x-tex"
+    "text/x-uuencode"
+    "application/ecmascript"
+    "application/javascript"
+    "application/json"
+    "application/json5"
+    "application/sql"
+    "application/toml"
+    "application/x-awk"
+    "application/x-desktop"
+    "application/x-fishscript"
+    "application/x-perl"
+    "application/x-php"
+    "application/x-powershell"
+    "application/x-ruby"
+    "application/x-shellscript"
+    "application/x-subrip"
+    "application/x-wine-extension-ini"
+    "application/x-yaml"
+    "application/x-zerosize"
+    "application/yaml"
+  ];
   monoplexKr = pkgs.fetchzip {
     url = "https://github.com/y-kim/monoplex/releases/download/monoplex-kr-1.3.0/MonoplexKR_v1.3.0.zip";
     hash = "sha256-xS7roeLI3f1AcVM0SxxEOATVNBBCQcKhxWhltqpUyU4=";
@@ -130,8 +194,50 @@ in
     done
   '';
 
-  home.activation.flatpak =lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.flatpak = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run /usr/bin/mkdir -p "$HOME/.local/share/flatpak/overrides"
     run /usr/bin/cp -r --no-preserve=mode ${./config/flatpak}/. "$HOME/.local/share/flatpak/overrides/"
+  '';
+
+  home.activation.featherpad = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.python3}/bin/python3 - \
+      ${./config/featherpad/fp.conf} \
+      "$HOME/.config/featherpad/fp.conf" \
+      "$HOME/.config/mimeapps.list" \
+      ${lib.concatStringsSep " " textMimes} <<'PY'
+    import configparser, pathlib, sys
+
+    src_fp, dst_fp, mime_path = map(pathlib.Path, sys.argv[1:4])
+    mimes = sys.argv[4:]
+
+    def load_ini(path):
+        cp = configparser.ConfigParser(interpolation=None, strict=False)
+        cp.optionxform = str
+        if path.exists():
+            cp.read(path, encoding="utf-8")
+        return cp
+
+    def write_ini(cp, path):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as f:
+            cp.write(f, space_around_delimiters=False)
+
+    src = load_ini(src_fp)
+    dst = load_ini(dst_fp)
+    for sec in src.sections():
+        if not dst.has_section(sec):
+            dst.add_section(sec)
+        for k, v in src.items(sec):
+            dst.set(sec, k, v)
+    write_ini(dst, dst_fp)
+
+    mime_cp = load_ini(mime_path)
+    if not mime_cp.has_section("Default Applications"):
+        mime_cp.add_section("Default Applications")
+    for m in mimes:
+        mime_cp.set("Default Applications", m, "featherpad.desktop")
+    write_ini(mime_cp, mime_path)
+    PY
+    [ -x /usr/bin/kbuildsycoca6 ] && run /usr/bin/kbuildsycoca6 >/dev/null 2>&1 || true
   '';
 }
