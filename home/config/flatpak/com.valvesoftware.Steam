@@ -1,2 +1,5 @@
+[Context]
+filesystems=/opt/SteamGames
+
 [Environment]
 GTK_IM_MODULE=xim
