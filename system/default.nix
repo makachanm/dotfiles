@@ -24,6 +24,7 @@ let
     "ripgrep"
     "neovim"
     "neovim-qt"
+    "featherpad"
     "qalculate-qt"
     "fastfetch"
     "yt-dlp"
@@ -104,8 +105,6 @@ let
     "plasma-discover-flatpak"
     "plasma-systemmonitor"
     "kfind"
-    "kcolorchooser"
-    "kolourpaint"
     "haruna"
     "elisa-player"
     "filelight"
@@ -124,7 +123,6 @@ let
     "com.slack.Slack"
     "dev.vencord.Vesktop"
     "com.spotify.Client"
-    "com.notion.app.desktop.notion"
     "md.obsidian.Obsidian"
     "org.gimp.GIMP"
     "com.obsproject.Studio"
@@ -132,6 +130,7 @@ let
     "com.transmissionbt.Transmission"
     "org.fkoehler.KTailctl"
     "com.valvesoftware.Steam"
+    "com.vysp3r.ProtonPlus"
     "org.prismlauncher.PrismLauncher"
     "net.pcsx2.PCSX2"
   ];
@@ -355,12 +354,9 @@ let
 
   flatpak = asUser ''
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-    flatpak remote-add --user --if-not-exists notion-origin https://app.linux-packages.notion.com/notion.flatpakrepo
     for app in ${toString flatpaks}; do
       if ! flatpak info --user "$app" >/dev/null 2>&1; then
-        origin=flathub
-        [ "$app" = com.notion.app.desktop.notion ] && origin=notion-origin
-        flatpak install --user -y --noninteractive "$origin" "$app"
+        flatpak install --user -y --noninteractive flathub "$app"
       fi
     done
     for app in $(flatpak list --user --app --columns=application); do
