@@ -123,6 +123,7 @@ in
               enableScrollingText = false;
               expandedBackgroundSource = "theme";
               hideWhenIdle = true;
+              ignoredPlayers = "zen,org.kde.haruna";
               visualizerBars = 40;
               visualizerBehindOpacity = 0.2;
               visualizerColorSource = "art";
@@ -188,24 +189,9 @@ in
           }
           "org.kde.plasma.panelspacer"
           "org.kde.plasma.marginsseparator"
-          {
-            name = "org.kde.plasma.kvitals";
-            config.General = {
-              backgroundType = "translucent";
-              fontFamily = "IBM Plex Sans Medm";
-              iconSize = 18;
-              labelOpacity = 1;
-              mergeFamilyMetrics = false;
-              pinnedMetrics = "cpu/usage,ram/percentage,bat/power";
-              showSeparators = false;
-            };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
-          }
+          "org.kde.plasma.notifications"
           (fixedSpacer 4)
-          {
-            name = "org.kde.plasma.battery";
-            config.General.showPercentage = true;
-          }
+          "org.kde.plasma.battery"
           {
             name = "org.kde.plasma.digitalclock";
             config.Appearance = {
@@ -220,7 +206,6 @@ in
               use24hFormat = 0;
             };
           }
-          "org.kde.plasma.notifications"
           "org.kde.plasma.marginsseparator"
         ];
       }
@@ -232,6 +217,14 @@ in
         floating = true;
         height = 40;
         widgets = [
+          {
+            name = "org.kde.plasma.kvitals";
+            config.General = {
+              pinnedMetrics = "cpu/usage,cpu/freq,ram/percentage,ram/used,bat/power";
+              showSeparators = false;
+            };
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
+          }
           "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
