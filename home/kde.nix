@@ -217,6 +217,17 @@ in
         floating = true;
         height = 40;
         widgets = [
+          "org.kde.plasma.marginsseparator"
+          {
+            name = "org.kde.plasma.kickerdash";
+            config.General = {
+              highlightNewlyInstalledApps = false;
+              showRecentApps = false;
+              showRecentDocs = false;
+            };
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
+          }
+          (fixedSpacer 10)
           {
             name = "org.kde.plasma.kvitals";
             config.General = {
@@ -225,7 +236,6 @@ in
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
           }
-          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
             config.General = {
@@ -245,15 +255,6 @@ in
               ];
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
-          }
-          {
-            name = "org.kde.plasma.kickerdash";
-            config.General = {
-              highlightNewlyInstalledApps = false;
-              showRecentApps = false;
-              showRecentDocs = false;
-            };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
           "org.kde.plasma.marginsseparator"
         ];
