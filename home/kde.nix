@@ -115,7 +115,6 @@ in
               compactAlbumArt = "hide";
               compactAlbumArtShape = "fit";
               compactAlbumArtSize = 25;
-              compactMaxWidth = 5;
               compactProgressColorSource = "art";
               compactProgressHeight = 4;
               compactProgressPosition = "bottom";
