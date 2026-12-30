@@ -245,7 +245,6 @@ in
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
           }
-          (fixedSpacer 5)
           {
             name = "org.kde.plasma.kickerdash";
             config.General = {
