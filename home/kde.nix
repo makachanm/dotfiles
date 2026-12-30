@@ -107,6 +107,43 @@ in
         widgets = [
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.pager"
+          (fixedSpacer 5)
+          "com.drissner.dielage"
+          {
+            name = "org.kde.plasma.advanced-weather-widget";
+            config.General = {
+              autoDetectLocation = true;
+              weatherProvider = "bbc";
+              alertNotificationsEnabled = false;
+              notificationSpaceWeatherEnabled = false;
+              panelInfoMode = "simple";
+              panelSimpleHorizontalContent = "icon_only";
+              panelSimpleTempShadowEnabled = false;
+              simpleIconSizeMode = "auto";
+              simpleIconSizeManual = 24;
+              panelUseSystemFont = false;
+              panelFontFamily = "IBM Plex Sans";
+              panelFontSize = 9;
+              panelFontBold = false;
+              tooltipItemOrder = "temperature;condition;humidity;preciprate";
+              tooltipIconSize = 24;
+              tooltipIconTheme = "symbolic";
+              tooltipSymbolicVariant = "light";
+              widgetLayoutMode = "simple";
+              widgetMinWidthMode = "manual";
+              widgetMinWidth = 600;
+              widgetMinHeightMode = "manual";
+              widgetMinHeight = 400;
+              widgetSimpleDetailsOrder = "humidity;preciprate";
+              simpleShowSunriseSunset = false;
+              simpleShowForecastCompass = false;
+              forecastDays = 5;
+              radarEnabled = false;
+              useSystemFont = false;
+              fontFamily = "IBM Plex Sans";
+              fontSize = 16;
+            };
+          }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -174,48 +211,6 @@ in
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
-          (fixedSpacer 6)
-          {
-            name = "org.kde.plasma.advanced-weather-widget";
-            config.General = {
-              autoDetectLocation = true;
-              weatherProvider = "bbc";
-              alertNotificationsEnabled = false;
-              notificationSpaceWeatherEnabled = false;
-              panelInfoMode = "simple";
-              panelSimpleHorizontalContent = "icon_only";
-              panelSimpleTempShadowEnabled = false;
-              simpleIconSizeMode = "auto";
-              simpleIconSizeManual = 24;
-              panelUseSystemFont = false;
-              panelFontFamily = "IBM Plex Sans";
-              panelFontSize = 9;
-              panelFontBold = false;
-              tooltipItemOrder = "temperature;condition;humidity;preciprate";
-              tooltipIconSize = 24;
-              tooltipIconTheme = "symbolic";
-              tooltipSymbolicVariant = "light";
-              widgetLayoutMode = "simple";
-              widgetMinWidthMode = "manual";
-              widgetMinWidth = 600;
-              widgetMinHeightMode = "manual";
-              widgetMinHeight = 400;
-              widgetSimpleDetailsOrder = "humidity;preciprate";
-              simpleShowSunriseSunset = false;
-              simpleShowForecastCompass = false;
-              forecastDays = 5;
-              radarEnabled = false;
-              useSystemFont = false;
-              fontFamily = "IBM Plex Sans";
-              fontSize = 16;
-            };
-          }
-          "com.drissner.dielage"
-          (fixedSpacer 6)
-          {
-            name = "org.kde.plasma.timer";
-            config.General.showProgressBar = true;
-          }
           (fixedSpacer 4)
           {
             name = "org.kde.plasma.systemtray";
@@ -237,6 +232,7 @@ in
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
           }
+          (fixedSpacer 5)
           {
             name = "org.forgedRice.plasma.mediacontroller.improved";
             config.General = {
@@ -247,7 +243,6 @@ in
               compactProgressColorSource = "art";
               compactProgressHeight = 4;
               compactProgressPosition = "bottom";
-              compactShowProgress = true;
               enableScrollingText = false;
               expandedBackgroundSource = "theme";
               hideWhenIdle = true;
@@ -258,6 +253,10 @@ in
               visualizerPositionCompact = "behind";
               visualizerUseRealAudio = true;
             };
+          }
+          {
+            name = "org.kde.plasma.timer";
+            config.General.showProgressBar = true;
           }
           "org.kde.plasma.marginsseparator"
         ];
