@@ -107,7 +107,42 @@ in
         widgets = [
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.pager"
-          (fixedSpacer 5)
+          (fixedSpacer 4)
+          {
+            name = "org.kde.plasma.advanced-weather-widget";
+            config.General = {
+              autoDetectLocation = true;
+              weatherProvider = "bbc";
+              alertNotificationsEnabled = false;
+              notificationSpaceWeatherEnabled = false;
+              panelInfoMode = "simple";
+              panelSimpleHorizontalContent = "icon_only";
+              panelSimpleTempShadowEnabled = false;
+              simpleIconSizeMode = "auto";
+              simpleIconSizeManual = 24;
+              panelUseSystemFont = false;
+              panelFontFamily = "IBM Plex Sans";
+              panelFontSize = 9;
+              panelFontBold = false;
+              tooltipItemOrder = "temperature;condition;humidity;preciprate";
+              tooltipIconSize = 24;
+              tooltipIconTheme = "symbolic";
+              tooltipSymbolicVariant = "light";
+              widgetLayoutMode = "simple";
+              widgetMinWidthMode = "manual";
+              widgetMinWidth = 600;
+              widgetMinHeightMode = "manual";
+              widgetMinHeight = 400;
+              widgetSimpleDetailsOrder = "humidity;preciprate";
+              simpleShowSunriseSunset = false;
+              simpleShowForecastCompass = false;
+              forecastDays = 5;
+              radarEnabled = false;
+              useSystemFont = false;
+              fontFamily = "IBM Plex Sans";
+              fontSize = 16;
+            };
+          }
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -140,6 +175,12 @@ in
           "org.kde.plasma.notifications"
           (fixedSpacer 4)
           "org.kde.plasma.battery"
+          (fixedSpacer 4)
+          {
+            name = "org.kde.plasma.timer";
+            config.General.showProgressBar = true;
+          }
+          (fixedSpacer 4)
           {
             name = "org.kde.plasma.digitalclock";
             config.Appearance = {
@@ -175,6 +216,7 @@ in
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
+          "com.drissner.dielage"
           {
             name = "org.kde.plasma.systemtray";
             config.General = {
@@ -218,58 +260,6 @@ in
             };
           }
           "org.kde.plasma.marginsseparator"
-        ];
-      }
-      {
-        location = "bottom";
-        alignment = "left";
-        lengthMode = "fit";
-        hiding = "autohide";
-        floating = true;
-        height = 40;
-        widgets = [
-          "org.kde.plasma.marginsseparator"
-          {
-            name = "org.kde.plasma.timer";
-            config.General.showProgressBar = true;
-          }
-          {
-            name = "org.kde.plasma.advanced-weather-widget";
-            config.General = {
-              autoDetectLocation = true;
-              weatherProvider = "bbc";
-              alertNotificationsEnabled = false;
-              notificationSpaceWeatherEnabled = false;
-              panelInfoMode = "simple";
-              panelSimpleHorizontalContent = "icon_only";
-              panelSimpleTempShadowEnabled = false;
-              simpleIconSizeMode = "auto";
-              simpleIconSizeManual = 24;
-              panelUseSystemFont = false;
-              panelFontFamily = "IBM Plex Sans";
-              panelFontSize = 9;
-              panelFontBold = false;
-              tooltipItemOrder = "temperature;condition;humidity;preciprate";
-              tooltipIconSize = 24;
-              tooltipIconTheme = "symbolic";
-              tooltipSymbolicVariant = "light";
-              widgetLayoutMode = "simple";
-              widgetMinWidthMode = "manual";
-              widgetMinWidth = 600;
-              widgetMinHeightMode = "manual";
-              widgetMinHeight = 400;
-              widgetSimpleDetailsOrder = "humidity;preciprate";
-              simpleShowSunriseSunset = false;
-              simpleShowForecastCompass = false;
-              forecastDays = 5;
-              radarEnabled = false;
-              useSystemFont = false;
-              fontFamily = "IBM Plex Sans";
-              fontSize = 16;
-            };
-          }
-          "org.kde.plasma.marginsseparator"
-          "com.drissner.dielage"
         ];
       }
     ];
