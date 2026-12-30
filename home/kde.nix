@@ -20,6 +20,7 @@ let
   };
   kimeOsd = pkgs.writeShellScript "kime-osd" (builtins.readFile ./config/osd/kime-osd);
   capslockOsd = pkgs.writeShellScript "capslock-osd" (builtins.readFile ./config/osd/capslock-osd);
+  dielageLocation = pkgs.writeShellScript "dielage-location" ''exec ${pkgs.python3}/bin/python3 ${./config/die-lage/dielage-location.py} "$@"'';
   osdService = description: exec: {
     Unit = {
       Description = description;
@@ -469,9 +470,50 @@ in
   systemd.user.services = {
     kime-osd = osdService "kime input method OSD indicator for KDE Plasma" kimeOsd;
     capslock-osd = osdService "Caps Lock OSD indicator for KDE Plasma" capslockOsd;
+    dielage-location = {
+      Unit = {
+        Description = "Update Die Lage current weather location via IP geolocation";
+        After = [ "network-online.target" ];
+        Wants = [ "network-online.target" ];
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${dielageLocation}";
+      };
+      Install.WantedBy = [ "plasma-workspace-wayland.target" ];
+    };
+  };
+
+  systemd.user.timers.dielage-location = {
+    Unit.Description = "Periodically update Die Lage current weather location";
+    Timer = {
+      OnBootSec = "30s";
+      OnUnitActiveSec = "10m";
+      Unit = "dielage-location.service";
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 
   home.activation.dielage = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run /usr/bin/install -Dm600 ${./config/die-lage/config.json} "$HOME/.config/die-lage/config.json"
+    if [ -f "$HOME/.config/die-lage/config.json" ]; then
+      run ${pkgs.python3}/bin/python3 - ${./config/die-lage/config.json} "$HOME/.config/die-lage/config.json" <<'PY'
+    import json, os, pathlib, sys
+    src = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+    dst_path = pathlib.Path(sys.argv[2])
+    try:
+        dst = json.loads(dst_path.read_text(encoding="utf-8"))
+        auto = [x for x in dst.get("weather_locations", []) if str(x.get("name", "")).startswith("현재 위치")]
+        if auto:
+            src["weather_locations"] = auto[:1] + [x for x in src.get("weather_locations", []) if not str(x.get("name", "")).startswith("현재 위치")]
+    except Exception:
+        pass
+    tmp = dst_path.with_name(f"{dst_path.name}.tmp.{os.getpid()}")
+    tmp.write_text(json.dumps(src, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.chmod(0o600)
+    tmp.replace(dst_path)
+    PY
+    else
+      run /usr/bin/install -Dm600 ${./config/die-lage/config.json} "$HOME/.config/die-lage/config.json"
+    fi
   '';
 }
