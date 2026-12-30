@@ -502,9 +502,9 @@ in
     dst_path = pathlib.Path(sys.argv[2])
     try:
         dst = json.loads(dst_path.read_text(encoding="utf-8"))
-        auto = [x for x in dst.get("weather_locations", []) if str(x.get("name", "")).startswith("현재 위치")]
-        if auto:
-            src["weather_locations"] = auto[:1] + [x for x in src.get("weather_locations", []) if not str(x.get("name", "")).startswith("현재 위치")]
+        auto = dst.get("weather_locations", [])
+        if isinstance(auto, list) and auto:
+            src["weather_locations"] = auto[:1]
     except Exception:
         pass
     tmp = dst_path.with_name(f"{dst_path.name}.tmp.{os.getpid()}")
