@@ -5,12 +5,6 @@ let
     hash = "sha256-BNINtARJ7IVZB2cUi9j5U2d+RNAdFvcGr6x8c8YR4Hk=";
     stripRoot = false;
   };
-  advancedWeatherWidget = pkgs.fetchzip {
-    url = "https://github.com/pnedyalkov91/advanced-weather-widget/releases/download/1.9.2/advanced-weather-widget.plasmoid";
-    extension = "zip";
-    hash = "sha256-yjz68z4L64YmDYmyK53AhHj9ChynTtW1Z+ZhVmplxGM=";
-    stripRoot = false;
-  };
   fixedSpacer = length: {
     name = "org.kde.plasma.panelspacer";
     config.General = {
@@ -110,42 +104,6 @@ in
           "org.kde.plasma.pager"
           (fixedSpacer 5)
           "com.drissner.dielage"
-          {
-            name = "org.kde.plasma.advanced-weather-widget";
-            config.General = {
-              autoDetectLocation = true;
-              weatherProvider = "bbc";
-              alertNotificationsEnabled = false;
-              notificationSpaceWeatherEnabled = false;
-              panelInfoMode = "simple";
-              panelSimpleHorizontalContent = "icon_only";
-              panelSimpleTempShadowEnabled = false;
-              simpleIconSizeMode = "auto";
-              simpleIconSizeManual = 24;
-              panelUseSystemFont = false;
-              panelFontFamily = "IBM Plex Sans";
-              panelFontSize = 9;
-              panelFontBold = false;
-              tooltipItemOrder = "temperature;condition;humidity;preciprate";
-              tooltipIconSize = 24;
-              tooltipIconTheme = "symbolic";
-              tooltipSymbolicVariant = "light";
-              widgetLayoutMode = "simple";
-              widgetMinWidthMode = "manual";
-              widgetMinWidth = 600;
-              widgetMinHeightMode = "manual";
-              widgetMinHeight = 400;
-              widgetSimpleDetailsOrder = "humidity;preciprate";
-              simpleShowSunriseSunset = false;
-              simpleShowForecastCompass = false;
-              forecastDays = 5;
-              radarEnabled = false;
-              useSystemFont = false;
-              fontFamily = "IBM Plex Sans";
-              fontSize = 16;
-            };
-          }
-          (fixedSpacer 3)
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -463,7 +421,6 @@ in
 
   home.file.".local/share/kwin/scripts/karousel".source = "${karousel}/karousel";
   xdg.dataFile = {
-    "plasma/plasmoids/org.kde.plasma.advanced-weather-widget".source = advancedWeatherWidget;
     "plasma/look-and-feel/wallpaper-splash".source = wallpaperSplash;
   };
 
