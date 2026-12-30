@@ -11,7 +11,33 @@
       "limit": 20
     }
   ],
-  "weather_locations": [],
+  "weather_locations": [
+    {
+      "name": "전주",
+      "lat": 35.8219,
+      "lon": 127.1489
+    },
+    {
+      "name": "제주",
+      "lat": 33.5097,
+      "lon": 126.5219
+    },
+    {
+      "name": "서울",
+      "lat": 37.5665,
+      "lon": 126.978
+    },
+    {
+      "name": "부산",
+      "lat": 35.1796,
+      "lon": 129.0756
+    },
+    {
+      "name": "대구",
+      "lat": 35.8703,
+      "lon": 128.5911
+    }
+  ],
   "nina_codes": [],
   "prayer": {
     "city": "Berlin",
@@ -83,7 +109,7 @@
     "news_age_older_color": ""
   },
   "blocks": {
-    "weather": false,
+    "weather": true,
     "prayer": false,
     "nina": false,
     "news": true,
