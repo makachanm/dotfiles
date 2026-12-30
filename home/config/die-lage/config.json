@@ -6,13 +6,8 @@
       "limit": 20
     },
     {
-      "name": "한겨례",
-      "url": "https://www.hani.co.kr/rss",
-      "limit": 20
-    },
-    {
-      "name": "BBC 코리아",
-      "url": "https://feeds.bbci.co.uk/korean/rss.xml",
+      "name": "Phoronix",
+      "url": "https://www.phoronix.com/rss.php",
       "limit": 10
     },
     {
@@ -21,24 +16,9 @@
       "limit": 10
     },
     {
-      "name": "Hacker News",
-      "url": "https://hnrss.org/frontpage?points=100",
-      "limit": 10
-    },
-    {
-      "name": "Lobsters",
-      "url": "https://lobste.rs/rss",
-      "limit": 10
-    },
-    {
-      "name": "LWN.net",
-      "url": "https://lwn.net/headlines/rss",
-      "limit": 8
-    },
-    {
-      "name": "Phoronix",
-      "url": "https://www.phoronix.com/rss.php",
-      "limit": 10
+      "name": "한겨레",
+      "url": "https://www.hani.co.kr/rss",
+      "limit": 20
     }
   ],
   "weather_locations": [],
