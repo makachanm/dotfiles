@@ -1,0 +1,125 @@
+{
+  "feeds": [
+    {
+      "name": "GeekNews",
+      "url": "https://news.hada.io/rss/news",
+      "limit": 20
+    },
+    {
+      "name": "한겨례",
+      "url": "https://www.hani.co.kr/rss",
+      "limit": 20
+    }
+  ],
+  "weather_locations": [],
+  "nina_codes": [],
+  "prayer": {
+    "city": "Berlin",
+    "country": "Germany",
+    "method": 3
+  },
+  "markets": {
+    "currencies": [
+      "USD",
+      "KRW",
+      "JPY"
+    ],
+    "indices": [
+      {
+        "name": "Dow Jones",
+        "symbol": "^DJI"
+      },
+      {
+        "name": "DAX",
+        "symbol": "^GDAXI"
+      },
+      {
+        "name": "Nikkei 225",
+        "symbol": "^N225"
+      }
+    ],
+    "twelve_data_api_key": "",
+    "finnhub_api_key": "",
+    "provider_mode": "yahoo",
+    "stocks": [],
+    "show_currencies": true,
+    "show_indices": true,
+    "show_stocks": true
+  },
+  "fetch_interval_minutes": 10,
+  "system_interval_minutes": 3,
+  "local_server_port": 8765,
+  "boot_refresh_enabled": true,
+  "boot_refresh_delay_seconds": 120,
+  "ui": {
+    "font_size": 16,
+    "highlight_color": "",
+    "news_font_family": "",
+    "news_font_size_offset": 0,
+    "news_font_size": 16,
+    "language": "auto",
+    "panel_mode": "icon",
+    "desktop_background_mode": "default",
+    "desktop_background_color": "",
+    "custom_title": "",
+    "separator_style": "none",
+    "news_links_clickable": true,
+    "title_style": "accent",
+    "panel_icon_mode": "dielage",
+    "panel_theme_icon": "view-list-details",
+    "panel_warning_badge": false,
+    "panel_no_warnings_mode": "icon",
+    "block_heading_icons": false,
+    "panel_width": 22,
+    "panel_middle_click_refresh": true,
+    "prayer_upcoming_highlight": true,
+    "panel_popup_width": 600,
+    "prayer_upcoming_before_minutes": 45,
+    "prayer_now_after_minutes": 1,
+    "news_show_age": true,
+    "news_age_color_enabled": true,
+    "news_age_color_minutes": 120,
+    "news_age_recent_color": "",
+    "news_age_older_color": ""
+  },
+  "blocks": {
+    "weather": false,
+    "prayer": false,
+    "nina": false,
+    "news": true,
+    "markets": false,
+    "system": false
+  },
+  "block_order": [
+    "nina",
+    "weather",
+    "prayer",
+    "system",
+    "markets",
+    "news"
+  ],
+  "system": {
+    "show_info": true,
+    "show_network": true,
+    "show_public_network": false,
+    "show_updates": true,
+    "show_vpn": true,
+    "vpn_label": "",
+    "updates_check_native": true,
+    "updates_check_flatpak": false,
+    "updates_check_snap": false,
+    "updates_interval_minutes": 60,
+    "updates_low_memory_protection": true
+  },
+  "collapsed_blocks": {
+    "nina": false,
+    "weather": false,
+    "prayer": true,
+    "system": false,
+    "markets": false,
+    "news": false
+  },
+  "weather": {
+    "openweather_api_key": ""
+  }
+}

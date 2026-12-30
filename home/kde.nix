@@ -107,29 +107,7 @@ in
         widgets = [
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.pager"
-          (fixedSpacer 4)
-          {
-            name = "org.forgedRice.plasma.mediacontroller.improved";
-            config.General = {
-              accentColorSource = "art";
-              compactAlbumArt = "hide";
-              compactAlbumArtShape = "fit";
-              compactAlbumArtSize = 25;
-              compactProgressColorSource = "art";
-              compactProgressHeight = 4;
-              compactProgressPosition = "bottom";
-              compactShowProgress = true;
-              enableScrollingText = false;
-              expandedBackgroundSource = "theme";
-              hideWhenIdle = true;
-              ignoredPlayers = "zen,org.kde.haruna";
-              visualizerBars = 40;
-              visualizerBehindOpacity = 0.2;
-              visualizerColorSource = "art";
-              visualizerPositionCompact = "behind";
-              visualizerUseRealAudio = true;
-            };
-          }
+          (fixedSpacer 5)
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -148,45 +126,16 @@ in
               "applications:org.prismlauncher.PrismLauncher.desktop"
             ];
           }
-          {
-            name = "org.kde.plasma.advanced-weather-widget";
-            config.General = {
-              autoDetectLocation = true;
-              weatherProvider = "bbc";
-              alertNotificationsEnabled = false;
-              notificationSpaceWeatherEnabled = false;
-              panelInfoMode = "simple";
-              panelSimpleLayoutType = 2;
-              panelSimpleHorizontalContent = "icon_only";
-              panelSimpleIconStyle = "colorful";
-              panelSimpleTempShadowEnabled = false;
-              simpleIconSizeMode = "manual";
-              simpleIconSizeManual = 32;
-              panelUseSystemFont = false;
-              panelFontFamily = "IBM Plex Sans";
-              panelFontSize = 9;
-              panelFontBold = false;
-              tooltipItemOrder = "temperature;condition;humidity;preciprate";
-              tooltipIconSize = 24;
-              tooltipIconTheme = "symbolic";
-              tooltipSymbolicVariant = "light";
-              widgetLayoutMode = "simple";
-              widgetMinWidthMode = "manual";
-              widgetMinWidth = 600;
-              widgetMinHeightMode = "manual";
-              widgetMinHeight = 400;
-              widgetSimpleDetailsOrder = "humidity;preciprate";
-              simpleShowSunriseSunset = false;
-              simpleShowForecastCompass = false;
-              forecastDays = 5;
-              widgetIconTheme = "symbolic";
-              radarEnabled = false;
-              useSystemFont = false;
-              fontFamily = "IBM Plex Sans";
-              fontSize = 16;
-            };
-          }
           "org.kde.plasma.panelspacer"
+          {
+            name = "org.kde.plasma.kvitals";
+            config.General = {
+              pinnedMetrics = "cpu/usage,cpu/freq,ram/used";
+              showSeparators = false;
+            };
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
+          }
+          (fixedSpacer 4)
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.notifications"
           (fixedSpacer 4)
@@ -226,15 +175,6 @@ in
             };
             extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
-          (fixedSpacer 10)
-          {
-            name = "org.kde.plasma.kvitals";
-            config.General = {
-              pinnedMetrics = "cpu/usage,cpu/freq,ram/percentage,ram/used,bat/power";
-              showSeparators = false;
-            };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+V'; }";
-          }
           {
             name = "org.kde.plasma.systemtray";
             config.General = {
@@ -255,7 +195,81 @@ in
               disabledStatusNotifiers = "Xwayland Video Bridge,kime";
             };
           }
+          {
+            name = "org.forgedRice.plasma.mediacontroller.improved";
+            config.General = {
+              accentColorSource = "art";
+              compactAlbumArt = "hide";
+              compactAlbumArtShape = "fit";
+              compactAlbumArtSize = 25;
+              compactProgressColorSource = "art";
+              compactProgressHeight = 4;
+              compactProgressPosition = "bottom";
+              compactShowProgress = true;
+              enableScrollingText = false;
+              expandedBackgroundSource = "theme";
+              hideWhenIdle = true;
+              ignoredPlayers = "zen,org.kde.haruna";
+              visualizerBars = 40;
+              visualizerBehindOpacity = 0.2;
+              visualizerColorSource = "art";
+              visualizerPositionCompact = "behind";
+              visualizerUseRealAudio = true;
+            };
+          }
           "org.kde.plasma.marginsseparator"
+        ];
+      }
+      {
+        location = "bottom";
+        alignment = "left";
+        lengthMode = "fit";
+        hiding = "autohide";
+        floating = true;
+        height = 40;
+        widgets = [
+          "org.kde.plasma.marginsseparator"
+          {
+            name = "org.kde.plasma.timer";
+            config.General.showProgressBar = true;
+          }
+          {
+            name = "org.kde.plasma.advanced-weather-widget";
+            config.General = {
+              autoDetectLocation = true;
+              weatherProvider = "bbc";
+              alertNotificationsEnabled = false;
+              notificationSpaceWeatherEnabled = false;
+              panelInfoMode = "simple";
+              panelSimpleHorizontalContent = "icon_only";
+              panelSimpleTempShadowEnabled = false;
+              simpleIconSizeMode = "auto";
+              simpleIconSizeManual = 24;
+              panelUseSystemFont = false;
+              panelFontFamily = "IBM Plex Sans";
+              panelFontSize = 9;
+              panelFontBold = false;
+              tooltipItemOrder = "temperature;condition;humidity;preciprate";
+              tooltipIconSize = 24;
+              tooltipIconTheme = "symbolic";
+              tooltipSymbolicVariant = "light";
+              widgetLayoutMode = "simple";
+              widgetMinWidthMode = "manual";
+              widgetMinWidth = 600;
+              widgetMinHeightMode = "manual";
+              widgetMinHeight = 400;
+              widgetSimpleDetailsOrder = "humidity;preciprate";
+              simpleShowSunriseSunset = false;
+              simpleShowForecastCompass = false;
+              forecastDays = 5;
+              radarEnabled = false;
+              useSystemFont = false;
+              fontFamily = "IBM Plex Sans";
+              fontSize = 16;
+            };
+          }
+          "org.kde.plasma.marginsseparator"
+          "com.drissner.dielage"
         ];
       }
     ];
@@ -471,4 +485,8 @@ in
     kime-osd = osdService "kime input method OSD indicator for KDE Plasma" kimeOsd;
     capslock-osd = osdService "Caps Lock OSD indicator for KDE Plasma" capslockOsd;
   };
+
+  home.activation.dielage = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/install -Dm600 ${./config/die-lage/config.json} "$HOME/.config/die-lage/config.json"
+  '';
 }
