@@ -144,6 +144,7 @@ in
               fontSize = 16;
             };
           }
+          (fixedSpacer 3)
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.panelspacer"
           {
@@ -201,17 +202,29 @@ in
         floating = true;
         height = 40;
         widgets = [
-          "org.kde.plasma.marginsseparator"
+          "org.kde.plasma.timer"
           {
-            name = "org.kde.plasma.kickerdash";
+            name = "org.forgedRice.plasma.mediacontroller.improved";
             config.General = {
-              highlightNewlyInstalledApps = false;
-              showRecentApps = false;
-              showRecentDocs = false;
+              accentColorSource = "art";
+              compactAlbumArt = "auto";
+              compactAlbumArtShape = "fit";
+              compactAlbumArtSize = 25;
+              compactProgressColorSource = "art";
+              compactProgressHeight = 4;
+              compactProgressPosition = "bottom";
+              enableScrollingText = false;
+              expandedBackgroundSource = "theme";
+              hideWhenIdle = true;
+              ignoredPlayers = "zen,org.kde.haruna";
+              visualizerBars = 40;
+              visualizerBehindOpacity = 0.2;
+              visualizerColorSource = "art";
+              visualizerPositionCompact = "behind";
+              visualizerUseRealAudio = true;
             };
-            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
-          (fixedSpacer 4)
+          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
             config.General = {
@@ -234,29 +247,13 @@ in
           }
           (fixedSpacer 5)
           {
-            name = "org.forgedRice.plasma.mediacontroller.improved";
+            name = "org.kde.plasma.kickerdash";
             config.General = {
-              accentColorSource = "art";
-              compactAlbumArt = "hide";
-              compactAlbumArtShape = "fit";
-              compactAlbumArtSize = 25;
-              compactProgressColorSource = "art";
-              compactProgressHeight = 4;
-              compactProgressPosition = "bottom";
-              enableScrollingText = false;
-              expandedBackgroundSource = "theme";
-              hideWhenIdle = true;
-              ignoredPlayers = "zen,org.kde.haruna";
-              visualizerBars = 40;
-              visualizerBehindOpacity = 0.2;
-              visualizerColorSource = "art";
-              visualizerPositionCompact = "behind";
-              visualizerUseRealAudio = true;
+              highlightNewlyInstalledApps = false;
+              showRecentApps = false;
+              showRecentDocs = false;
             };
-          }
-          {
-            name = "org.kde.plasma.timer";
-            config.General.showProgressBar = true;
+            extraConfig = "(widget) => { widget.globalShortcut = 'Meta+Shift+Space'; }";
           }
           "org.kde.plasma.marginsseparator"
         ];
