@@ -19,6 +19,11 @@
       "name": "Phoronix",
       "url": "https://www.phoronix.com/rss.php",
       "limit": 20
+    },
+    {
+      "name": "arXiv cs.PL",
+      "url": "https://rss.arxiv.org/rss/cs.PL",
+      "limit": 20
     }
   ],
   "weather_locations": [],
