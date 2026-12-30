@@ -8,7 +8,7 @@
     {
       "name": "Phoronix",
       "url": "https://www.phoronix.com/rss.php",
-      "limit": 50
+      "limit": 20
     },
     {
       "name": "Lobsters",
@@ -18,12 +18,7 @@
     {
       "name": "연합뉴스",
       "url": "https://www.yna.co.kr/rss/news.xml",
-      "limit": 50
-    },
-    {
-      "name": "한겨레",
-      "url": "https://www.hani.co.kr/rss",
-      "limit": 50
+      "limit": 40
     }
   ],
   "weather_locations": [],
