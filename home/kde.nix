@@ -162,27 +162,7 @@ in
         height = 40;
         widgets = [
           "org.kde.plasma.timer"
-          {
-            name = "org.forgedRice.plasma.mediacontroller.improved";
-            config.General = {
-              accentColorSource = "art";
-              compactAlbumArt = "auto";
-              compactAlbumArtShape = "fit";
-              compactAlbumArtSize = 25;
-              compactProgressColorSource = "art";
-              compactProgressHeight = 4;
-              compactProgressPosition = "bottom";
-              enableScrollingText = false;
-              expandedBackgroundSource = "theme";
-              hideWhenIdle = true;
-              ignoredPlayers = "zen,org.kde.haruna";
-              visualizerBars = 40;
-              visualizerBehindOpacity = 0.2;
-              visualizerColorSource = "art";
-              visualizerPositionCompact = "behind";
-              visualizerUseRealAudio = true;
-            };
-          }
+          "org.kde.plasma.mediacontroller"
           "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
