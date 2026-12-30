@@ -3,22 +3,27 @@
     {
       "name": "GeekNews",
       "url": "https://news.hada.io/rss/news",
-      "limit": 20
+      "limit": 50
     },
     {
       "name": "Phoronix",
       "url": "https://www.phoronix.com/rss.php",
-      "limit": 10
+      "limit": 50
+    },
+    {
+      "name": "Lobsters",
+      "url": "https://lobste.rs/rss",
+      "limit": 50
     },
     {
       "name": "연합뉴스",
       "url": "https://www.yna.co.kr/rss/news.xml",
-      "limit": 10
+      "limit": 50
     },
     {
       "name": "한겨레",
       "url": "https://www.hani.co.kr/rss",
-      "limit": 20
+      "limit": 50
     }
   ],
   "weather_locations": [],
