@@ -162,7 +162,18 @@ in
         height = 40;
         widgets = [
           "org.kde.plasma.timer"
-          "org.kde.plasma.mediacontroller"
+          {
+            name = "org.forgedRice.plasma.mediacontroller.improved";
+            config.General = {
+              compactAlbumArt = "hide";
+              compactProgressPosition = "bottom";
+              compactShowNext = false;
+              compactShowPlayPause = false;
+              compactShowPrevious = false;
+              enableVisualizer = false;
+              expandedInfoPosition = "below";
+            };
+          }
           "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.systemtray";
